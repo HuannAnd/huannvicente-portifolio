@@ -1,12 +1,19 @@
 "use client";
 
 import TextFadeInOnView from '@/components/TextFadeInOnView';
+<<<<<<< HEAD
+// import useWindowViewport from '@/hooks/useWindowViewport';
+
+export default function About() {
+  // const windowViewport = useWindowViewport()
+=======
 import useWindowViewport from '@/hooks/useWindowViewport';
 
 
 
 export default function About() {
   const windowViewport = useWindowViewport()
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 
   return (
     <section

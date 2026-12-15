@@ -1,18 +1,26 @@
 "use client";
 
-
 import LettersSlideInOnView from "@/components/LettersSlideInOnView";
 
 import OrganicFluidScene from "@/three/scenes/OrganicScene";
-import { useLayoutEffect, useRef } from "react";
+import { createContext, MutableRefObject, useContext, useLayoutEffect, useRef } from "react";
 
 import gsap from "gsap";
 import SplitType from "split-type";
 
-interface Props { }
+type RefContextType = MutableRefObject<HTMLDivElement> | null
+const RefContext = createContext<RefContextType>(null)
 
-export default function Hero({ }: Props) {
-  const ref = useRef<any>()
+function HeroLayout({ children }: React.PropsWithChildren) {
+  return (
+    <HeroEnterAnimation>
+      {children}
+    </HeroEnterAnimation>
+  )
+}
+
+function HeroEnterAnimation({ children }: React.PropsWithChildren) {
+  const ref = useRef(null!)
 
   useLayoutEffect(() => {
     SplitType.create("#hero h1", { types: "chars" })
@@ -40,13 +48,26 @@ export default function Hero({ }: Props) {
       }
     )
 
-
     return () => mm.revert()
   }, [])
 
   return (
+    <RefContext.Provider value={ref}> {children}</RefContext.Provider>
+  )
+}
+
+function useHeroEnterAnimation() {
+  return useContext(RefContext)
+}
+
+interface Props { }
+
+function HeroContent({ }: Props) {
+  const ref = useHeroEnterAnimation()
+
+  return (
     <section ref={ref} id="hero" className="flex @desktop:overflow-clip @mobileAndTablet:justify-center @mobileAndTablet:relative min-h-screen p-@section justify-center @mobileAndTablet:items-center @desktop:items-end w-auto max-w-[100vw] mx-auto z-50 gap-x-2 text-black">
-      <OrganicFluidScene />
+      {/* <OrganicFluidScene /> */}
       <LettersSlideInOnView delay={1} trigger="#hero" threshold={20}>
         <h1 data-scroll data-scroll-speed="0.2" className="text-left @mobileAndTablet:tracking-normal @desktop:text-[13.33vw] overflow-hidden relative leading-[1] mix-blend-difference text-white">
           Portfolio
@@ -54,5 +75,16 @@ export default function Hero({ }: Props) {
         </h1>
       </LettersSlideInOnView>
     </section>
+  )
+}
+
+
+export default function Hero() {
+  return (
+    <HeroLayout>
+      <HeroEnterAnimation>
+        <HeroContent />
+      </HeroEnterAnimation>
+    </HeroLayout>
   )
 }

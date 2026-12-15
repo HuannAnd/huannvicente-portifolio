@@ -1,4 +1,10 @@
 import data from "./data"
+<<<<<<< HEAD
+export const projects = data
+export const getProjectBySlug = (slug: string) => projects.find(p => p.slug === slug)
+export const getProjectById = (id: number) => projects.find(p => p.id === id)
+export default { getProjects: () => projects }
+=======
 
 import { IProjectData } from './type'
 
@@ -55,3 +61,4 @@ class ProjectsService {
 }
 
 export default new ProjectsService()
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c

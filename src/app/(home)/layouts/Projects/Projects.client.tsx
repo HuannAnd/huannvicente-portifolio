@@ -2,12 +2,23 @@
 
 import { useLayoutEffect, useRef } from "react";
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 import Polygon from "@/components/Polygon";
 import LettersSlideInOnView from "@/components/LettersSlideInOnView";
 
 import Project from "./Project";
 
+<<<<<<< HEAD
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+import { IProjectData } from "@/services/projects/type";
+
+interface Props {
+  projects: IProjectData[]
+=======
 import { Projects as ProjectSchema } from '@prisma/client'
 
 import gsap from "gsap";
@@ -15,6 +26,7 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 
 interface Props {
   projects: ProjectSchema[]
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 }
 
 export default function ClientProjects({ projects }: Props) {
