@@ -48,13 +48,38 @@ button {
 }
 
 html {
+<<<<<<< HEAD
   background-color: var(--primary-color);
+=======
+  background-color: var(---primary-color);
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 }
 
 body {
   -webkit-font-smoothing: antialiased;
 }
 
+<<<<<<< HEAD
+=======
+html.lenis {
+  height: 100vh;
+  /* pointer-events: none; */
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+  /* pointer-events: none; */
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 @tailwind utilities;
 
 @layer utilities {

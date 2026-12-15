@@ -1,9 +1,16 @@
 // import ClientContact from "./Contact.client.old"
+<<<<<<< HEAD
 import { HeartFilledIcon } from "@radix-ui/react-icons"
 import ClientContact from "./Contact.client"
 import ClientSocialMedia from "./SocialMediaCard"
 
 import StaticImageWithFallback from "@/app/(repository)/repository/[slug]/StaticImageWithFallback"
+=======
+import ClientContact from "./Contact.client"
+import ClientSocialMedia from "./SocialMediaCard"
+
+import StaticImageWithFallback from "@/app/(repository)/repository/[id]/StaticImageWithFallback"
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 
 interface Props { }
 
@@ -22,12 +29,15 @@ export default async function ServerContact({ }: Props) {
       href: "https://dribbble.com/HuannAnd",
       imageURL: "/dribbble-brand.png"
     },
+<<<<<<< HEAD
     {
       name: "Upwork", 
       artAuthor: "HuannAnd", 
       href: "https://www.upwork.com/freelancers/~01f258fa65fec29f71",
       imageURL: "/upwork-brand.png"
     }
+=======
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
   ]
 
 

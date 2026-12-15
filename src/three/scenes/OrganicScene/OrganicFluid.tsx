@@ -9,6 +9,10 @@ import useWindowViewport from "@/hooks/useWindowViewport";
 import installMediaQueryWatcher from "@/utils/media-query-watcher";
 
 import gsap from "gsap";
+<<<<<<< HEAD
+=======
+import useLocomotiveScroll from "@/contexts/LocomotiveScrollProvider/useLocomotiveScroll";
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 
 
 interface Props { }
@@ -17,6 +21,10 @@ export default function OrganicFluid({ }: Props) {
   const mesh = useRef<THREE.Mesh>(null!)
   const geometry = useRef<THREE.SphereGeometry>(null!)
   const shader = useRef<ThreeElements["noiseShaderMaterial"]>(null!)
+<<<<<<< HEAD
+=======
+  const locomotiveScroll = useLocomotiveScroll()
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 
   const [data] = useState({
     radius: 5,
@@ -48,8 +56,14 @@ export default function OrganicFluid({ }: Props) {
 
     return () => {
       mm.revert()
+<<<<<<< HEAD
     }
   }, [])
+=======
+      locomotiveScroll?.destroy()
+    }
+  }, [locomotiveScroll])
+>>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 
   useFrame((state, dt) => {
     shader.current.uTime = state.clock.getElapsedTime() / 5
