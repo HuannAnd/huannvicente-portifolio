@@ -2,62 +2,63 @@
 
 import dynamic from 'next/dynamic'
 
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 
 import { Canvas } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei';
-
-import isServerRendering from '@/utils/is-server-rendering';
+import useWindowViewport from '@/hooks/useWindowViewport';
 
 const OrganicFluid = dynamic(() => import("./OrganicFluid"), { ssr: false })
 const SlowOrganicFluid = dynamic(() => import("./SlowOrganicFluid"), { ssr: false })
 
 import Camera from './Camera'
-import gsap from 'gsap';
 
 import "@/three/shaders"
 
-import useWindowViewport from '@/hooks/useWindowViewport';
-import useWindowEventListenerEffect from '@/hooks/useWindowEventListener';
-
-export default function OrganicFluidFloatingScene({ depth = 30 }) {
+export default function OrganicFluidFloatingScene({ 
+  depth = 30 
+}) {
   const [dpr, setDpr] = useState(1)
   const ref = useRef<HTMLCanvasElement>(null!)
-  const windowViewport = useWindowViewport()
+  const { width } = useWindowViewport()
+  const isMobile = width <= 768
 
-  useLayoutEffect(() => {
-    let mm = gsap.matchMedia(ref)
-    mm.add(
-      {
-        isDesktop: "(min-width: 769px)",
-        isMobile: "(max-width: 768px)",
-      },
-      (context) => {
-        let { isDesktop, isMobile } = context.conditions!
-
-        if (isDesktop) {
-          gsap.set(ref.current, { position: "fixed" })
-        } else if (isMobile) {
-          gsap.set(ref.current, { position: "absolute" })
-        }
-      }
-    )
-
-    return () => mm.revert()
-  }, [])
-
+  console.log(isMobile)
 
   return (
     <Canvas
       className='top-0 left-0 absolute'
-      dpr={dpr}
-      style={{ height: "100vh", zIndex: -2, width: "100vw", position: "absolute" }}
+      style={{ 
+        height: "100vh", 
+        zIndex: -2, 
+        top: 0,
+        left: 0,
+        position: isMobile ? "absolute" : "fixed",
+        width: "100vw", 
+      }}
       ref={ref}
-      gl={{ antialias: true }}
-      camera={{ position: [0, 0, 140], fov: 20, near: 0.01, far: depth + 300 }}
+      gl={{ 
+        antialias: true,
+        alpha: true
+      }}
+      camera={{ 
+        position: [0, 0, 140], 
+        fov: 20, 
+        near: 0.01, 
+        far: depth + 300
+      }}
     >
-      {windowViewport.width <= 768 ? <SlowOrganicFluid /> : <OrganicFluid />}
-      <PerformanceMonitor onDecline={() => setDpr(Math.min(windowViewport.width <= 768 ? .5 : dpr - .1, .1))} onIncline={() => setDpr(Math.min(dpr + .05, 1.5))} />
+      <Suspense fallback={null}>
+        {isMobile ? (
+        <SlowOrganicFluid />
+        ) : (
+        <OrganicFluid />
+        )}
+      </Suspense>
+      <PerformanceMonitor
+        onDecline={() => setDpr(prev => Math.max(prev - 0.1, 0.5))}
+        onIncline={() => setDpr(prev => Math.min(prev + 0.05, 1.5))}
+      />
       <color attach="background" args={["#050505"]} />
       <Camera />
     </Canvas>

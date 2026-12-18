@@ -1,50 +1,135 @@
 import { IProjectData } from "./type";
 
-export default [
+// Categorias informadas no layout de referência; opcionais nos outros projetos.
+type PortfolioProject = IProjectData & {
+  category?: "Development and Design" | "Design";
+};
+
+const projects: PortfolioProject[] = [
   {
-    name: "Warren",
+    name: "Warren Interview",
     id: 599657419,
-<<<<<<< HEAD
     slug: "warren",
     poster: "/projects/warren/poster.png",
     images: ["/projects/warren/1.jpg", "/projects/warren/2.jpg"],
     video: "/projects/warren/video.mp4",
-=======
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
     isInMaintenance: false,
     repository_url: "https://github.com/HuannAnd/warren-challange/tree/main",
     site_url: "https://warren-challange-git-master-huannand.vercel.app/",
     design_concept_text: "The idea to build that design is inspired in the old Warren brand,  ",
-    objetive_text: "That website was motivated cause Warren challenge, was consist in create a table of transactions, where each transaction could be filter "
+    objetive_text: "That website was motivated cause Warren challenge, was consist in create a table of transactions, where each transaction could be filter ",
+    cursorText: "Site criado para uma entrevista da empresa Warren LTDA.",
+    category: "Development and Design",
   },
   {
     name: "Mercantte",
     id: 624459441,
-<<<<<<< HEAD
     slug: "mercantte",
-    poster: "/projects/mercantte/poster.png",
+    poster: "/projects/mercantte/poster.webp",
     images: ["/projects/mercantte/1.jpg", "/projects/mercantte/2.jpg"],
-=======
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
     isInMaintenance: false,
     repository_url: "https://github.com/HuannAnd/Mercantte",
-    site_url: "https://mercantte-git-master-huannand.vercel.app/",
+    site_url: "https://mercantte-3opo4uquw-huannand.vercel.app/",
     design_concept_text: "Creating a plant landing page, being Light, Simple and Smart",
-    objetive_text: "The objetive of that website for study, there im use OpenAI API and Trefle API to create all copyright"
-<<<<<<< HEAD
+    objetive_text: "The objetive of that website for study, there im use OpenAI API and Trefle API to create all copyright",
+    cursorText: "Site de plantas descobertas pelo mundo ao redor.",
+    category: "Development and Design",
   },
   {
-    name: "Wilderlee Website", 
+    name: "Vitals App",
+    id: 1001,
+    slug: "vitals",
+    poster: "/projects/vitals/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Identidade visual minimalista, com fundo escuro e iluminação em tons quentes.",
+    objetive_text: "Conceito de interface para a apresentação de uma solução de saúde e performance.",
+    cursorText: "Design digital voltado à saúde e à performance.",
+    category: "Design",
+  },
+  {
+    name: "IMPA Tech reworking",
+    id: 1002,
+    slug: "impa-tech",
+    poster: "/projects/impa-tech/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Reinterpretação visual do site institucional, com foco em conteúdo audiovisual e tipografia de destaque.",
+    objetive_text: "Explorar uma nova experiência digital para apresentar a graduação e as informações institucionais do IMPA Tech.",
+    cursorText: "Reinterpretação do site institucional do IMPA Tech.",
+    category: "Development and Design",
+  },
+  {
+    name: "Synergy",
+    id: 1003,
+    slug: "synergy",
+    poster: "/projects/synergy/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Composição visual que combina cores expressivas, elementos gráficos modulares e balões de texto.",
+    objetive_text: "Explorar uma linguagem visual para um portfólio de serviços digitais.",
+    cursorText: "Portfólio criativo com uma identidade visual expressiva.",
+    category: "Design",
+  },
+  {
+    name: "Invilla reworking",
+    id: 1004,
+    slug: "invilla",
+    poster: "/projects/invilla/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Reinterpretação visual com contraste tipográfico, formas gráficas e acentos em laranja.",
+    objetive_text: "Explorar uma nova apresentação digital para a marca Invilla.",
+    cursorText: "Releitura visual da Invilla com uma identidade marcante.",
+    category: "Development and Design",
+  },
+  {
+    name: "Wilderlee Landing page",
     id: 51515151,
     slug: "wilderlee",
-    poster: "/projects/wilderlee/poster.png",
-    images: [], 
-    isInMaintenance: false, 
+    poster: "/projects/wilderlee/poster.webp",
+    images: [],
+    isInMaintenance: false,
     repository_url: "https://github.com/CodeOndeOrganization/wilderlee-website",
     site_url: "https://wilderlee-personaltrainer.vercel.app",
-    design_concept_text: "Some text", 
-    objetive_text: "at the moment we don't have any objective."
-=======
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
-  }
-] as IProjectData[]
+    design_concept_text: "Some text",
+    objetive_text: "at the moment we don't have any objective.",
+    cursorText: "Landing page freelancer Wilderlee criado para um personal trainer.",
+  },
+  {
+    name: "Deli Bliss",
+    id: 1005,
+    slug: "deli-bliss",
+    poster: "/projects/deli-bliss/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Identidade visual em tons de vermelho e creme, com destaque para imagens de textura e conteúdo audiovisual.",
+    objetive_text: "Conceito de interface que dá destaque à apresentação audiovisual da marca Deli Bliss.",
+    cursorText: "Experiência visual da Deli Bliss com foco em imagem e vídeo.",
+  },
+  {
+    name: "Destiny News",
+    id: 1006,
+    slug: "destiny-news",
+    poster: "/projects/destiny-news/poster.webp",
+    images: [],
+    isInMaintenance: false,
+    repository_url: null,
+    site_url: null,
+    design_concept_text: "Interface editorial de temática espacial, com fundo escuro, cartões de notícias e destaques em dourado.",
+    objetive_text: "Conceito de portal para organizar e apresentar notícias relacionadas a Destiny.",
+    cursorText: "Conceito de portal editorial para notícias de Destiny.",
+  },
+];
+
+export default projects;

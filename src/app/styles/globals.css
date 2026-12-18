@@ -2,9 +2,10 @@
 @tailwind components;
 
 :root {
-  --section-padding: clamp(1rem, 3vw, 4rem);
-  --gap-padding: 1.75vw;
-  --container-padding: 3vw;
+  --section-padding: clamp(1rem, 15.625vw, 300px);
+  --gap-padding: min(1.75vw, 0.5rem);
+  --gap-padding-y: calc(var(--gap-padding) * 6);
+  --container-padding: max(1em, 17.96vw);
 
   --content-width: 1200px;
 
@@ -32,6 +33,10 @@ button {
   font-weight: 700;
 }
 
+::selection {
+  background: red;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -48,38 +53,181 @@ button {
 }
 
 html {
-<<<<<<< HEAD
   background-color: var(--primary-color);
-=======
-  background-color: var(---primary-color);
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
 }
 
 body {
   -webkit-font-smoothing: antialiased;
 }
 
-<<<<<<< HEAD
-=======
-html.lenis {
-  height: 100vh;
-  /* pointer-events: none; */
+@property --input-notch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto;
-  /* pointer-events: none; */
+
+.input-wrapper {
+  --input-notch: 0px;
+  --input-stroke: 1px;
+  --input-active: #0360ff;
+
+  color: #777;
+
+  transition:
+    --input-notch 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms ease 250ms;
 }
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+
+/* Superfície principal */
+
+.input-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  border: var(--input-stroke) solid currentColor;
+  border-radius: inherit;
+
+  background: #080808;
+
+  transition: box-shadow 500ms ease;
 }
-.lenis.lenis-stopped {
-  overflow: hidden;
+
+/* Recorte radial — apenas quando existe um ícone */
+
+.input-wrapper:has(.input-icon)::before {
+  mask-image: radial-gradient(
+    circle at 100% 0%,
+    transparent var(--input-notch),
+    #000 calc(var(--input-notch) + 0.5px)
+  );
 }
-.lenis.lenis-scrolling iframe {
+
+/* Contorno curvo do recorte */
+
+.input-wrapper:has(.input-icon)::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: calc(var(--input-notch) + 1px);
+  height: calc(var(--input-notch) + 1px);
+
+  background: radial-gradient(
+    circle at 100% 0%,
+    transparent var(--input-notch),
+    currentColor var(--input-notch),
+    currentColor calc(var(--input-notch) + 1px),
+    transparent calc(var(--input-notch) + 1.5px)
+  );
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 350ms ease 650ms;
+}
+
+/* Focus */
+
+.input-wrapper:focus-within {
+  color: var(--input-active);
+  transition-delay: 0ms;
+}
+
+/* Expansão do recorte */
+
+.input-wrapper:has(.input-icon):focus-within {
+  --input-notch: 1.25vw;
+}
+
+.input-wrapper:focus-within::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* Iluminação interna */
+
+.input-wrapper:focus-within::before {
+  box-shadow:
+    inset 0 0 0.625vw rgba(3, 96, 255, 0.3),
+    inset 0 0 1.25vw rgba(3, 96, 255, 0.15),
+    inset -0.4167vw 0 1.25vw rgba(82, 174, 255, 0.2),
+    0 0 0.2083vw rgba(3, 96, 255, 0.2);
+}
+
+.balloon-card {
+  --card-notch: 1.0417vw;
+  --card-radius: 0.2604vw;
+  --card-border: #777;
+  --card-background: #080808;
+
+  color: var(--card-border);
+
+  transition: color 400ms ease;
+}
+
+.balloon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  border: 1px solid currentColor;
+  border-radius: var(--card-radius);
+  background: var(--card-background);
+
+  mask-image: radial-gradient(
+    circle at 0% 100%,
+    transparent var(--card-notch),
+    #000 calc(var(--card-notch) + 0.5px)
+  );
+
+  transition: box-shadow 400ms ease;
+}
+
+/* Contorno do recorte */
+
+.balloon-card::after {
+  content: "";
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: calc(var(--card-notch) + 1px);
+  height: calc(var(--card-notch) + 1px);
+
+  background: radial-gradient(
+    circle at 0% 100%,
+    transparent var(--card-notch),
+    currentColor var(--card-notch),
+    currentColor calc(var(--card-notch) + 1px),
+    transparent calc(var(--card-notch) + 1.5px)
+  );
+
   pointer-events: none;
 }
 
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
+/* Variante iluminada */
+
+.balloon-card[data-variant="highlighted"] {
+  color: #ffae4c;
+}
+
+.balloon-card[data-variant="highlighted"]::before {
+  box-shadow:
+    inset 0 0 0.625vw rgba(255, 174, 76, 0.35),
+    inset 0 0 1.25vw rgba(255, 174, 76, 0.15),
+    inset -0.4167vw 0 1.25vw rgba(255, 174, 76, 0.2);
+}
+
 @tailwind utilities;
 
 @layer utilities {
@@ -101,3 +249,4 @@ html.lenis {
     transform: translate(50%, -50%) rotateZ(360deg) scale(0.5);
   }
 }
+

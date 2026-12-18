@@ -18,38 +18,38 @@ export default function Slider({ }: Props) {
   const isLoading = useLoading()
   const projects = ProjectsService.getProjects()
   const ref = useRef<HTMLDivElement>(null)
-  const timeline = useRef<gsap.core.Timeline>(gsap.timeline())
 
   const projectId = useCursorProjectId()
 
+  const imageWrapperRef = useRef<HTMLDivElement>(null)
+
   useLayoutEffect(() => {
-    let mm = gsap.matchMedia(ref)
-    mm.add(
-      {
-        isDesktop: "(min-width: 769px)",
-        isMobile: "(max-width: 768px)",
-      },
-      (context) => {
-        let { isMobile } = context.conditions!
+    const wrapper = imageWrapperRef.current
 
-        if (isMobile) return
+    if (!wrapper || isLoading) return
 
-        const count = projects.length
-        const index = projects.findIndex(x => x.id === projectId)
-        timeline.current.to(
-          ".image-wrapper",
-          {
-            y: (index * 200) / (count * -1) + "%",
-            ease: "power2.inOut",
-            duration: .4
-          }
-        )
+    const isDesktop = window.matchMedia("(min-width: 769px)").matches
 
-      }
+    if (!isDesktop) return
+
+    const index = projects.findIndex(
+      project => project.id === projectId
     )
 
-    // return () => mm.revert()
-  }, [projectId, ref])
+    const targetIndex = Math.max(-1, index)
+
+    const tween = gsap.to(wrapper, {
+      yPercent: -targetIndex * 101,
+      ease: "power2.inOut",
+      duration: 0.4,
+      overwrite: "auto",
+    })
+
+    return () => {
+      tween.kill()
+    }
+  }, [projectId, projects, isLoading])
+  
 
   if (isLoading) return null
 
@@ -60,13 +60,47 @@ export default function Slider({ }: Props) {
       mass={.2}
       restDelta={0.001}
     >
-      <div ref={ref} className="h-[35vh] -z-20 overflow-hidden rounded-lg aspect-square mix-blend-multiply bg-blend-multiply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute image-wrapper w-full h-full top-0 left-0">
-<<<<<<< HEAD
-          {projects.map((x, i) => <img key={`Slide_${i}`} src={x.poster} className="w-full brightness-100 relative aspect-square object-cover" />)}
-=======
-          {projects.map((x, i) => <img key={`Slide_${i}`} src={`/projects/${x.id}/poster.png`} className="w-full brightness-100 relative aspect-square object-cover" />)}
->>>>>>> d7fafb4016881d3e90ab75fc03c4878f13f9401c
+      <div 
+      ref={ref} 
+      className="
+      relative 
+      h-[35vh] 
+      -z-20 
+      overflow-hidden 
+      rounded-lg 
+      aspect-square 
+      mix-blend-multiply 
+      bg-blend-multiply 
+      left-1/2 
+      top-1/2 
+      -translate-x-1/2 
+      -translate-y-1/2
+      ">
+        <div 
+          ref={imageWrapperRef}
+          className="
+            absolute 
+            image-wrapper 
+            w-full 
+            h-full 
+            top-0 
+            left-0
+            ">
+          {projects.map(project => (
+            <img 
+             key={project.id} 
+             src={project.poster} 
+             alt={project.name}
+             className="
+              h-full 
+              w-full 
+              shrink-0
+              object-cover 
+              brightness-100 
+              relative 
+              aspect-square
+              " />
+            ))}
         </div>
       </div>
     </FollowingMotion>

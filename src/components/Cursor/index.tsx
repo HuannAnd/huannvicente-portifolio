@@ -19,8 +19,6 @@ export default function Cursor({ }: Props) {
       mass={.2}
       restDelta={0.001}
     >
-      <FollowerText />
-      <Circle />
       <FollowerLoading />
     </FollowingMotion >
   )
