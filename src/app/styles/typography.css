@@ -163,6 +163,17 @@ span {
 }
 
 @media (width <= 768px) {
+
+  h2, h3 {
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+    line-height: 0.85;
+  }
+
+  h5 {
+    font-size: 0.8rem;
+  }
+
   small,
   strong {
     font-size: calc(var(--text-body) * 0.695);
@@ -170,7 +181,7 @@ span {
 
   p,
   li {
-    font-size: calc(var(--text-body) * 1.2);
+    font-size: 1.25rem;
   }
 
   p.small {

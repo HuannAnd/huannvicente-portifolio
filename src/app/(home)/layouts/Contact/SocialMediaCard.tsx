@@ -2,6 +2,7 @@
 
 import SlideInOnTriggerHover from "@/components/LettersSlideInOnTriggerHover";
 import useSetCursor from "@/hooks/useSetCursor";
+import useWindowViewport from "@/hooks/useWindowViewport";
 
 interface Props {
   imageContent: React.ReactElement,
@@ -18,7 +19,15 @@ export default function ClientSocialMedia({
   index,
   artAuthor
 }: Props) {
-  const scrollSpeed = index % 2 === 0 ? 0.2 : 0.4
+  const {width} = useWindowViewport()
+  const isMobile = width <= 768
+
+  const scrollSpeed = isMobile 
+    ?  0 
+    : (index % 2 === 0 
+        ? 0.2 
+        : 0.4
+      )
 
   const setCursor = useSetCursor()
   const setCursorToHoverMode = () => setCursor({ mode: "hovered" })
@@ -38,10 +47,10 @@ export default function ClientSocialMedia({
         {imageContent}
         <div className="absolute flex justify-between items-center w-full pb-4 px-4 bottom-0 text-white">
           <SlideInOnTriggerHover.Trigger>
-            <small className="font-semibold font-montserrat normal-case first-letter:inline-block overflow-hidden">&copy; {name}</small>
+            <small className="font-bold normal-case first-letter:inline-block @mobileAndTablet:text-[9px] overflow-hidden">&copy; {name}</small>
           </SlideInOnTriggerHover.Trigger>
           <SlideInOnTriggerHover.Trigger>
-            <small className="float-right font-montserrat normal-case inline-block overflow-hidden">Art made by <span className="font-semibold text-inherit [font-size:_inherit]">{artAuthor}</span></small>
+            <small className="float-right font-montserrat normal-case inline-block @mobileAndTablet:text-[9px] overflow-hidden">Art made by <span className="font-semibold text-inherit [font-size:_inherit]">{artAuthor}</span></small>
           </SlideInOnTriggerHover.Trigger>
         </div>
       </a>

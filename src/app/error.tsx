@@ -1,6 +1,5 @@
-'use client' // Error components must be Client Components
+'use client'
 
-import { useEffect } from 'react'
 import { redirect } from 'next/navigation'
 
 export default function Error({

@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useRef } from "react";
 
-import Polygon from "@/components/Polygon";
 import LettersSlideInOnView from "@/components/LettersSlideInOnView";
+import { Button } from "@/components/Button"
 
 import Project from "./Project";
 
@@ -17,7 +17,8 @@ interface Props {
 
 export default function ClientProjects({ projects }: Props) {
   const ref = useRef(null)
-  const quantityOfProjects = projects.length
+  const displayableProjects = 6
+  const restProjects = projects.length - displayableProjects
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -70,7 +71,7 @@ export default function ClientProjects({ projects }: Props) {
     <section
       id="projects"
       ref={ref}
-      className="@desktop:min-h-screen relative mx-auto h-auto pt-@section px-@container"
+      className="@desktop:min-h-screen relative bg-[linear-gradient(0deg,#050505_59%,rgba(5,5,5,0.74)_87%,transparent_100%)] mx-auto h-auto pt-@section px-@container"
       data-name="Projects"
     >
       <LettersSlideInOnView trigger="#projects" threshold={20}>
@@ -78,11 +79,17 @@ export default function ClientProjects({ projects }: Props) {
           A cada solução uma nova experiência de <br /> usuário. E para mim é um novo desafio.
         </h2>
       </LettersSlideInOnView>
-      <div className="pt-@section">
+      <div className="pt-@section @mobileAndTablet:pt-8">
         <h5 className="mix-blend-difference mb-4 w-max text-@white-100 uppercase">TRABALHOS</h5>
         <div className="h-auto w-full flex flex-col">
-          {projects.map((x, i) => <Project {...x} key={`Project_${i}`} />)}
+          {projects.slice(0, displayableProjects).map((x, i) => <Project {...x} key={`Project_${i}`} />)}
         </div>
+        <Button.Root className="mx-auto block w-[25%] mt-8">
+          <Button.Label>
+            Ver Mais
+          </Button.Label>
+          <Button.Icon>{restProjects}</Button.Icon>
+        </Button.Root>
       </div>
     </section>
   )

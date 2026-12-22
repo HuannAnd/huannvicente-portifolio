@@ -4,7 +4,8 @@ import './styles/typography.css'
 
 import localFont from "next/font/local"
 
-import { Montserrat, Syne } from 'next/font/google'
+import Cursor from '@/components/Cursor'
+import Providers from '@/contexts/Providers'
 
 const alteFont = localFont({
   src: [
@@ -21,25 +22,8 @@ const alteFont = localFont({
   ],
   display: "swap",
   variable: "--font-alte",
+
 })
-
-const syne = Syne({
-  subsets: ["latin"],
-  // style: ["normal"],
-  variable: "--font-syne",
-  display: "swap" 
-})
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "300", "500", "700", "900"],
-  style: ["italic", "normal"],
-  variable: "--font-montserrat",
-})
-
-import Providers from '@/contexts/Providers'
-
-import Cursor from '@/components/Cursor'
 
 export const metadata = {
   title: {
@@ -63,7 +47,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${alteFont.variable} ${syne.variable} w-screen overflow-x-hidden font-montserrat min-h-screen relative bg-[#050505]`}>
+      <body className={`${alteFont.variable} w-screen overflow-x-hidden font-montserrat min-h-screen relative `}>
         <Providers>
           {/* <Hamburger /> */}
           <Cursor />

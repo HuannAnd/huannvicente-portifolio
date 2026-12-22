@@ -61,7 +61,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Reinterpretação visual do site institucional, com foco em conteúdo audiovisual e tipografia de destaque.",
     objetive_text: "Explorar uma nova experiência digital para apresentar a graduação e as informações institucionais do IMPA Tech.",
     cursorText: "Reinterpretação do site institucional do IMPA Tech.",
-    category: "Development and Design",
+    category: "Design",
   },
   {
     name: "Synergy",
@@ -103,6 +103,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Some text",
     objetive_text: "at the moment we don't have any objective.",
     cursorText: "Landing page freelancer Wilderlee criado para um personal trainer.",
+    category: "Development and Design"
   },
   {
     name: "Deli Bliss",
@@ -116,6 +117,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Identidade visual em tons de vermelho e creme, com destaque para imagens de textura e conteúdo audiovisual.",
     objetive_text: "Conceito de interface que dá destaque à apresentação audiovisual da marca Deli Bliss.",
     cursorText: "Experiência visual da Deli Bliss com foco em imagem e vídeo.",
+    category: "Design"
   },
   {
     name: "Destiny News",
@@ -129,6 +131,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Interface editorial de temática espacial, com fundo escuro, cartões de notícias e destaques em dourado.",
     objetive_text: "Conceito de portal para organizar e apresentar notícias relacionadas a Destiny.",
     cursorText: "Conceito de portal editorial para notícias de Destiny.",
+    category: "Development and Design"
   },
 ];
 

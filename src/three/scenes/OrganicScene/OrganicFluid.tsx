@@ -47,7 +47,6 @@ export default function OrganicFluid({ }: Props) {
     shader.current.uTime = state.clock.getElapsedTime() / 5
 
     mesh.current.rotation.x += dt
-    mesh.current.rotation.y += dt
   })
 
   return (

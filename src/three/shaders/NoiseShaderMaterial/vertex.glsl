@@ -1,4 +1,6 @@
 #define PI 3.1415926535897
+varying vec3 vViewOffset;
+varying vec3 vViewNormal;
 
 uniform vec3 uColor;
 uniform float uTime;
@@ -117,6 +119,10 @@ void main() {
 
     float displacement = vDisplacement / 0.2;
     vec3 newPosition = position + normal * displacement;  
+
+    vViewOffset = mat3(modelViewMatrix) * newPosition;
+    vViewNormal = normalize(normalMatrix * normal);
+
     vec4 modelViewProjection = modelViewMatrix * vec4(newPosition, 1.0);
     vec4 projectedPosition = projectionMatrix * modelViewProjection;
     gl_Position = projectedPosition;

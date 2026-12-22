@@ -15,7 +15,9 @@ export default function InputIcon({
       aria-hidden="true"
       className={cn(
         "input-icon absolute top-0 right-0 z-10",
-        "size-[1.4583vw]",
+        "@desktop:size-[1.4583vw]",
+        "aspect-square @mobileAndTablet:h-[12px]",
+        "text-[color:var(--input-accent)]",
         "translate-x-1/2 -translate-y-1/2",
         "flex items-center justify-center",
         "pointer-events-none",

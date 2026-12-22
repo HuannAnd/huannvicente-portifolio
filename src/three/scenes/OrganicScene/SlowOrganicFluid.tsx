@@ -31,14 +31,10 @@ export default function OrganicFluid({ }: Props) {
 
   return (  
     <mesh ref={mesh} position={[0, -3, -125]}>
-      <sphereGeometry ref={geometry} args={[data.radius, 40, 40]} />
+      <sphereGeometry ref={geometry} args={[data.radius, 400, 400]} />
       <noiseShaderMaterial
         uBump={data.bump}
-        // uColor={"#188bfe"}
-        uColor={"#cc6804"}
-        // uColor={"#089e08"}
-        // uColor={"#73079e"}
-        // uColor="#893a1b"
+        // uColor={"#cc6804"}
         ref={shader as any} />
     </mesh>
   )

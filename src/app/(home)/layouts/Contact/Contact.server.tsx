@@ -22,20 +22,12 @@ export default async function ServerContact({ }: Props) {
       href: "https://dribbble.com/HuannAnd",
       imageURL: "/dribbble-brand.png"
     },
-    {
-      name: "Upwork", 
-      artAuthor: "HuannAnd", 
-      href: "https://www.upwork.com/freelancers/~01f258fa65fec29f71",
-      imageURL: "/upwork-brand.png"
-    }
   ]
 
 
   return (
-    <>
-      <ClientContact>
-        {socialsMedias.map((x, index) => <ClientSocialMedia key={`ClientSocialMedia_${index}`} index={index} href={x.href} name={x.name} artAuthor={x.artAuthor} imageContent={<StaticImageWithFallback className="absolute h-full object-cover ease-smooth duration-300 even:mr-4 group-hover/snapshot:scale-[1.05]" src={x.imageURL} alt="image" />} />)}
-      </ClientContact>
-    </>
+    <ClientContact>
+      {socialsMedias.map((x, index) => <ClientSocialMedia key={`ClientSocialMedia_${index}`} index={index} href={x.href} name={x.name} artAuthor={x.artAuthor} imageContent={<StaticImageWithFallback className="absolute h-full object-cover ease-smooth duration-300 even:mr-4 group-hover/snapshot:scale-[1.05]" src={x.imageURL} alt="image" />} />)}
+    </ClientContact>
   )
 }

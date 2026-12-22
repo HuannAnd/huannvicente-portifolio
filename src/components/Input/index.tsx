@@ -6,6 +6,7 @@ import InputWrapper from "./InputWrapper"
 import InputField from "./InputField"
 import InputIcon from "./InputIcon"
 import InputTextarea from "./InputTextArea"
+import InputError from "./InputError"
 
 const Input = {
   Root: InputRoot,
@@ -14,6 +15,7 @@ const Input = {
   Field: InputField,
   Icon: InputIcon,
   Textarea: InputTextarea,
+  Error: InputError
 }
 
 export default Input

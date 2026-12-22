@@ -15,8 +15,8 @@ import Camera from './Camera'
 
 import "@/three/shaders"
 
-export default function OrganicFluidFloatingScene({ 
-  depth = 30 
+export default function OrganicFluidFloatingScene({
+  depth = 30
 }) {
   const [dpr, setDpr] = useState(1)
   const ref = useRef<HTMLCanvasElement>(null!)
@@ -28,31 +28,31 @@ export default function OrganicFluidFloatingScene({
   return (
     <Canvas
       className='top-0 left-0 absolute'
-      style={{ 
-        height: "100vh", 
-        zIndex: -2, 
+      style={{
+        height: "100vh",
+        zIndex: -2,
         top: 0,
         left: 0,
         position: isMobile ? "absolute" : "fixed",
-        width: "100vw", 
+        width: "100vw",
       }}
       ref={ref}
-      gl={{ 
+      gl={{
         antialias: true,
         alpha: true
       }}
-      camera={{ 
-        position: [0, 0, 140], 
-        fov: 20, 
-        near: 0.01, 
+      camera={{
+        position: [0, 0, 140],
+        fov: 20,
+        near: 0.01,
         far: depth + 300
       }}
     >
       <Suspense fallback={null}>
         {isMobile ? (
-        <SlowOrganicFluid />
+          <SlowOrganicFluid />
         ) : (
-        <OrganicFluid />
+          <OrganicFluid />
         )}
       </Suspense>
       <PerformanceMonitor
