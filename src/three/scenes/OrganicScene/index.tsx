@@ -23,8 +23,6 @@ export default function OrganicFluidFloatingScene({
   const { width } = useWindowViewport()
   const isMobile = width <= 768
 
-  console.log(isMobile)
-
   return (
     <Canvas
       className='top-0 left-0 absolute'
