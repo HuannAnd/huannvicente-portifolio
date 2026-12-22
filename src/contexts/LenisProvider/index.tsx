@@ -1,14 +1,15 @@
-"use client";
-import { useEffect, useRef, type PropsWithChildren } from "react"
+"use client"
+
+import { createContext, useContext, useEffect, useRef } from "react"
+import type { MutableRefObject, PropsWithChildren } from "react"
 import { usePathname } from "next/navigation"
 
-import { createContext, useContext } from "react"
-import type { MutableRefObject } from "react"
-
-import Lenis from "lenis"
+import type Lenis from "lenis"
 import gsap from "gsap"
-
 import ScrollTrigger from "gsap/ScrollTrigger"
+
+const MOBILE_QUERY = "(max-width: 768px), (hover: none) and (pointer: coarse)"
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
 
 export const LenisContext = createContext<
   MutableRefObject<Lenis | null> | null
@@ -19,37 +20,118 @@ export default function LenisProvider({ children }: PropsWithChildren) {
   const pathname = usePathname()
 
   useEffect(() => {
+    const media = window.matchMedia(MOBILE_QUERY)
+    const initialMode = media.matches
+    let timer: number | undefined
+
+    function handleChange() {
+      window.clearTimeout(timer)
+
+      if (media.matches === initialMode) return
+
+      timer = window.setTimeout(() => {
+        if (media.matches !== initialMode) {
+          window.location.reload()
+        }
+      }, 250)
+    }
+
+    media.addEventListener("change", handleChange)
+
+    return () => {
+      media.removeEventListener("change", handleChange)
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const lenis = new Lenis({ smoothWheel: !reduced, anchors: true, autoRaf: false })
 
-    lenisRef.current = lenis
-    const tick = (time: number) => lenis.raf(time * 1000)
+    const shouldUseNativeScroll = () =>
+      window.matchMedia(MOBILE_QUERY).matches ||
+      window.matchMedia(REDUCED_MOTION_QUERY).matches
 
-    lenis.on("scroll", ScrollTrigger.update)
-    gsap.ticker.add(tick)
+    if (shouldUseNativeScroll()) {
+      ScrollTrigger.refresh()
+      return
+    }
 
-    const ctx = gsap.context(() => {
-      if (reduced) return
-      document.querySelectorAll<HTMLElement>("[data-scroll-speed]").forEach(el => {
-        const speed = Number(el.dataset.scrollSpeed)
-        if (!Number.isFinite(speed)) return
-        gsap.fromTo(el, { y: 0 }, {
-          y: () => -window.innerHeight * speed,
-          ease: "none",
-          scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true }
+    let cancelled = false
+    let cleanup = () => {}
+
+    async function initializeLenis() {
+      const { default: Lenis } = await import("lenis")
+
+      if (cancelled || shouldUseNativeScroll()) return
+
+      const lenis = new Lenis({
+        smoothWheel: true,
+        anchors: true,
+        autoRaf: false,
+      })
+
+      lenisRef.current = lenis
+
+      const tick = (time: number) => lenis.raf(time * 1000)
+      let ctx: ReturnType<typeof gsap.context> | undefined
+
+      cleanup = () => {
+        ctx?.revert()
+        gsap.ticker.remove(tick)
+        lenis.destroy()
+
+        if (lenisRef.current === lenis) {
+          lenisRef.current = null
+        }
+      }
+
+      lenis.on("scroll", ScrollTrigger.update)
+      gsap.ticker.add(tick)
+
+      ctx = gsap.context(() => {
+        document.querySelectorAll<HTMLElement>("[data-scroll-speed]").forEach(el => {
+          const speed = Number(el.dataset.scrollSpeed)
+
+          if (!Number.isFinite(speed) || speed === 0) return
+
+          gsap.fromTo(el, { y: 0 }, {
+            y: () => -window.innerHeight * speed,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentElement ?? el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          })
         })
       })
+
+      ScrollTrigger.refresh()
+    }
+
+    void initializeLenis().catch(error => {
+      if (cancelled) return
+
+      cleanup()
+      cleanup = () => {}
+
+      console.error("[Lenis] Falha ao inicializar:", error)
+      ScrollTrigger.refresh()
     })
-    ScrollTrigger.refresh()
+
     return () => {
-      ctx.revert()
-      gsap.ticker.remove(tick)
-      lenis.destroy()
-      lenisRef.current = null
+      cancelled = true
+      cleanup()
     }
   }, [pathname])
-  return <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>
+
+  return (
+    <LenisContext.Provider value={lenisRef}>
+      {children}
+    </LenisContext.Provider>
+  )
 }
 
 export function useLenis() {
