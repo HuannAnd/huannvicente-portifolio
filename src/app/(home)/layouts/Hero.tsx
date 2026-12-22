@@ -66,7 +66,7 @@ function HeroContent({ }: Props) {
   const ref = useHeroEnterAnimation()
 
   return (
-    <section ref={ref} id="hero" className="flex @desktop:overflow-clip @mobileAndTablet:justify-center @mobileAndTablet:relative min-h-screen p-@section @desktop:px-@container justify-center @mobileAndTablet:items-center @desktop:items-end w-auto max-w-[100vw] mx-auto z-50 gap-x-2 text-black">
+    <section ref={ref} id="hero" className="flex relative @desktop:overflow-clip z-0 @mobileAndTablet:justify-center min-h-screen p-@section @desktop:px-@container justify-center @mobileAndTablet:items-center @desktop:items-end w-auto max-w-[100vw] mx-auto gap-x-2 text-black">
       <OrganicFluidScene />
     </section>
   )

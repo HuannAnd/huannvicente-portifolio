@@ -142,7 +142,7 @@ export default function ClientContact({ children }: Props) {
     <section
       id="contact"
       data-name="Contact"
-      className="max-w-[100vw] bg-darkPrimary @mobileAndTablet:min-h-screen mx-auto pt-@section @mobileAndTablet:px-@container @desktop:pl-@container"
+      className="max-w-[100vw] relative bg-darkPrimary @mobileAndTablet:min-h-screen mx-auto pt-@section @mobileAndTablet:px-@container @desktop:pl-@container"
     >
       <LettersSlideInOnView trigger="#contact">
         <h2 className="text-@white-100">

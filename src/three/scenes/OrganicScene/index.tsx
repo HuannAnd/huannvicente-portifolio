@@ -25,10 +25,10 @@ export default function OrganicFluidFloatingScene({
 
   return (
     <Canvas
-      className='top-0 left-0 absolute'
+      className='top-0 left-0 @mobile:absolute fixed h-screen w-screen -z-[50]'
       style={{
         height: "100vh",
-        zIndex: -2,
+        // zIndex: -99,
         top: 0,
         left: 0,
         position: isMobile ? "absolute" : "fixed",
