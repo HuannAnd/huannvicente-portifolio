@@ -18,9 +18,10 @@ export const metadata = getProjectMetadata("deli-bliss", {
     }
   ],
   openGraph: {
-    title: "Deli Bliss sweets",
-    description: "",
+    title: "Deli Bliss Sweets - Huann Vicente",
+    description: "Design feito para Deli Bliss para exibir a qualidade, fidelidade e comprometimento. &copy; Criado por Huann Vicente e Douglas",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {
@@ -30,6 +31,7 @@ export const metadata = getProjectMetadata("deli-bliss", {
     ]
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })

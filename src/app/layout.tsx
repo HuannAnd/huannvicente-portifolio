@@ -29,13 +29,13 @@ const alteFont = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL! || "http://localhost:3000"),
   title: {
-    default: "Desenvolvedor Fullstack",
+    default: "Desenvolvedor Fullstack - Huann Vicente",
     template: "%s - Huann Vicente"
   },
   description: 'Focado em micro-interações e interfaces de usuários desenvolvo aplicações há mais de 5 anos.',
   openGraph: {
-    title: "Portfolio",
-    description: "A different Next.js portfolio approach, simple, conceptive and smart.",
+    title: "Portifólio - Huann Vicente",
+    description: "Site criado para mostrar todos os meus projetos criados e desenvolvidos até o momento. Atualmente, conta com 8 repositórios que passaram por mim. &copy; Desenvolvido e Criado por Huann Vicente",
     siteName: "Huann Vicente",
     locale: "pt-BR",
     type: "website"
@@ -43,6 +43,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Huann Vicente Vasconcelos Silva",
+      url: new URL(process.env.NEXT_PUBLIC_SITE_URL! || "http://localhost:3000")
     }
   ]
 }
