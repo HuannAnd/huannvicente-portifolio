@@ -20,6 +20,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "That website was motivated cause Warren challenge, was consist in create a table of transactions, where each transaction could be filter ",
     cursorText: "Site criado para uma entrevista da empresa Warren LTDA.",
     category: "Development and Design",
+    opengraph: "/projects/warren/poster.png",
   },
   {
     name: "Mercantte",
@@ -35,6 +36,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "The objetive of that website for study, there im use OpenAI API and Trefle API to create all copyright",
     cursorText: "Site de plantas descobertas pelo mundo ao redor.",
     category: "Development and Design",
+    opengraph: "/projects/mercantte/opengraph.jpg"
   },
   {
     name: "Vitals App",
@@ -50,6 +52,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "Conceito de interface para a apresentação de uma solução de saúde e performance.",
     cursorText: "Design digital voltado à saúde e à performance.",
     category: "Development and Design",
+    opengraph: "/projects/vitals/opengraph.jpg"
   },
   {
     name: "IMPA Tech reworking",
@@ -65,6 +68,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "Explorar uma nova experiência digital para apresentar a graduação e as informações institucionais do IMPA Tech.",
     cursorText: "Reinterpretação do site institucional do IMPA Tech.",
     category: "Design",
+    opengraph: "/projects/impa-tech/opengraph.jpg"
   },
   {
     name: "Synergy",
@@ -80,6 +84,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "Explorar uma linguagem visual para um portfólio de serviços digitais.",
     cursorText: "Portfólio criativo com uma identidade visual expressiva.",
     category: "Development and Design",
+    opengraph: "/projects/synergy/opengraph.jpg"
   },
   {
     name: "Invilla reworking",
@@ -95,6 +100,7 @@ const projects: PortfolioProject[] = [
     objetive_text: "Explorar uma nova apresentação digital para a marca Invilla.",
     cursorText: "Releitura visual da Invilla com uma identidade marcante.",
     category: "Development and Design",
+    opengraph: "/projects/invilla/opengraph.jpg"
   },
   {
     name: "Wilderlee Landing page",
@@ -109,7 +115,8 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Some text",
     objetive_text: "at the moment we don't have any objective.",
     cursorText: "Landing page freelancer Wilderlee criado para um personal trainer.",
-    category: "Development and Design"
+    category: "Development and Design",
+    opengraph: "/projects/wilderlee/opengraph.jpg"
   },
   {
     name: "Deli Bliss",
@@ -124,6 +131,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Identidade visual em tons de vermelho e creme, com destaque para imagens de textura e conteúdo audiovisual.",
     objetive_text: "Conceito de interface que dá destaque à apresentação audiovisual da marca Deli Bliss.",
     cursorText: "Experiência visual da Deli Bliss com foco em imagem e vídeo.",
+    opengraph: "/projects/deli-bliss/opengraph.jpg",
     category: "Design"
   },
   {
@@ -139,7 +147,8 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Interface editorial de temática espacial, com fundo escuro, cartões de notícias e destaques em dourado.",
     objetive_text: "Conceito de portal para organizar e apresentar notícias relacionadas a Destiny.",
     cursorText: "Conceito de portal editorial para notícias de Destiny.",
-    category: "Development and Design"
+    category: "Development and Design",
+    opengraph: "/projects/destiny-news/opengraph.jpg",
   },
 ];
 

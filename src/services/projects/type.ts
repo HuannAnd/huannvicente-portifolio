@@ -14,6 +14,7 @@ export interface IProjectData {
   poster: string
   images: string[]
   video?: string,
+  opengraph: string,
   cursorText?: string,
   category?: "Development and Design" | "Design"
 }
