@@ -1,12 +1,8 @@
-// import ClientContact from "./Contact.client.old"
-import { HeartFilledIcon } from "@radix-ui/react-icons"
 import ClientContact from "./Contact.client"
 import ClientSocialMedia from "./SocialMediaCard"
 
 import StaticImageWithFallback from "@/app/(repository)/repository/[slug]/StaticImageWithFallback"
-
 interface Props { }
-
 
 export default async function ServerContact({ }: Props) {
   const socialsMedias = [

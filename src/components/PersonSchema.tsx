@@ -1,5 +1,3 @@
-import Script from "next/script"
-
 export default function PersonSchema() {
   const domainUrl = "https://huanvicente-portifolio.vercel.app"
   const schema = {
@@ -43,7 +41,7 @@ export default function PersonSchema() {
   }
 
   return (
-    <Script
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
