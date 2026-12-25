@@ -25,7 +25,7 @@ export default function Lights({ }: LightsProps) {
   return (
     <>
       <spotLight ref={ref as any} position={[10, 10, 0]} args={[color, intensity, distance, angle, penumbra, decay]} />
-      {/* <ambientLight intensity={1} color={"#fff"}/> */}
+      <ambientLight intensity={1} color={"#fff"}/>
     </>
   )
 }

@@ -22,13 +22,14 @@ module.exports = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       fontFamily: {
-        montserrat: "var(--font-montserrat)",
-        syne: "var(--font-syne)",
+        montserrat: ["var(--font-montserrat)", "sans-serif"],
+        syne: ["var(--font-syne)", "sans-serif"],
       },
       spacing: {
         "@section": "var(--section-padding)",
         "@container": "var(--container-padding)",
         "@gap": "var(--gap-padding)",
+        "@gap-y": "var(--gap-padding-y)",
       },
       borderRadius: {
         "@border": ".125em",

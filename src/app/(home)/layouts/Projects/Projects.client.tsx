@@ -1,25 +1,26 @@
 'use client';
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
-
-import Polygon from "@/components/Polygon";
 import LettersSlideInOnView from "@/components/LettersSlideInOnView";
+import { Button } from "@/components/Button"
 
 import Project from "./Project";
 
-import { Projects as ProjectSchema } from '@prisma/client'
-
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { IProjectData } from "@/services/projects/type";
 
 interface Props {
-  projects: ProjectSchema[]
+  projects: IProjectData[]
 }
 
 export default function ClientProjects({ projects }: Props) {
   const ref = useRef(null)
-  const quantityOfProjects = projects.length
+  const [expanded, setExpanded] = useState(false)
+  const displayableProjects = 4
+  const restProjects = Math.max(0, projects.length - displayableProjects)
+  const visibleProjects = expanded ? projects : projects.slice(0, displayableProjects)
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -72,22 +73,30 @@ export default function ClientProjects({ projects }: Props) {
     <section
       id="projects"
       ref={ref}
-      className="w-screen @desktop:min-h-screen relative mx-auto h-auto gap-32 py-[9vw] px-@section text-white"
+      className="@desktop:min-h-screen relative bg-[linear-gradient(0deg,#050505_59%,rgba(5,5,5,0.74)_87%,transparent_100%)] mx-auto h-auto pt-@section px-@container"
       data-name="Projects"
     >
       <LettersSlideInOnView trigger="#projects" threshold={20}>
-        <h1 className="z-50 col-span-full">
-          Modern
-          <br />
-          And Prowled
-        </h1>
+        <h2 className="text-@white-100">
+          A cada solução uma nova experiência de <br /> usuário. E para mim é um novo desafio.
+        </h2>
       </LettersSlideInOnView>
-      <div className="@mobileAndTablet:flex pt-@container @mobileAndTablet:flex-col gap-@container @desktop:grid @desktop:grid-cols-6">
-        <h5 className="self-start mix-blend-difference w-max grow text-@white-200 uppercase">Works <span className="font-normal text-@white-300 absolute translate-x-1/2 -translate-y-1/2">{quantityOfProjects <= 0 ? "" : quantityOfProjects}</span></h5>
-        <Polygon trigger="#projects" vertexes={5} radius={400} data-scroll data-scroll-speed="0.4" className="absolute right-0 -z-10" />
-        <div className="h-auto relative w-full @desktop:col-span-4 @desktop:col-end-[-1] @mobileAndTablet:col-span-5 flex flex-col">
-          {projects.map((x, i) => <Project {...x} key={`Project_${i}`} nTh={i + 1} />)}
+      <div className="pt-@section @mobileAndTablet:pt-8">
+        <h5 className="mix-blend-difference mb-4 w-max text-@white-100 uppercase">TRABALHOS</h5>
+        <div className="h-auto w-full flex flex-col">
+          {visibleProjects.map((x, i) => <Project {...x} tags={x.category} key={`Project_${i}`} />)}
         </div>
+        {restProjects > 0 && (
+          <Button.Root
+            className="mx-auto block w-[25%] mt-8"
+            aria-expanded={expanded}
+            aria-controls="public-projects-list"
+            onClick={() => setExpanded(previous => !previous)}
+          >
+            <Button.Label>{expanded ? "Ver Menos" : "Ver Mais"}</Button.Label>
+            {!expanded && <Button.Icon>{restProjects}</Button.Icon>}
+          </Button.Root>
+        )}
       </div>
     </section>
   )

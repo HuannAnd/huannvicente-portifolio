@@ -5,7 +5,6 @@ import useSections from "./useSections"
 import useSetCursor from "@/hooks/useSetCursor"
 
 import { fades } from "./Option.animation";
-import useLocomotiveScroll from "@/contexts/LocomotiveScrollProvider/useLocomotiveScroll";
 import useRedirectWithPageTransition from "@/hooks/useRedirectWithPageTransition";
 
 interface Props {

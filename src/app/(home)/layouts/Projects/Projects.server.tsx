@@ -1,16 +1,4 @@
-import * as ProjectsServices from '@/app/ProjectRepository'
+import { getPublicProjects } from "@/services/projects"
+import ClientProjects from "./Projects.client"
 
-import ClientProjects from './Projects.client'
-
-interface Props { }
-
-export default async function ServerProjects(props: Props) {
-  const projects = await ProjectsServices.getProjects()
-  console.log("Props of Server Component Projects: ", props)
-
-  return (
-    <>
-      <ClientProjects projects={projects} />
-    </>
-  )
-}
+export default function ServerProjects() { return <ClientProjects projects={getPublicProjects()} /> }

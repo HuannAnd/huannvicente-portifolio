@@ -4,21 +4,23 @@ import Projects from './layouts/Projects'
 import Contact from './layouts/Contact'
 
 import Hamburger from '@/components/Hamburger'
-import Slider from '@/components/Slider'
+import CursorBallonSlider from '@/components/BallonSlider'
 
-import LoadingLittleOrganicScene from '@/three/scenes/LoadingLittleOrganicScene'
+// import LoadingLittleOrganicScene from '@/three/scenes/LoadingLittleOrganicScene'
+import Skills from './layouts/Skills'
 
-import LocomotiveScrollProvider from '@/contexts/LocomotiveScrollProvider'
+
 
 export default async function Home() {
   return (
-    <LocomotiveScrollProvider>
+    <>
       <Hamburger />
-      <Slider />
+      <CursorBallonSlider />
       <Hero />
       <About />
       <Projects />
+      <Skills />
       <Contact />
-    </LocomotiveScrollProvider>
+    </>
   );
 }

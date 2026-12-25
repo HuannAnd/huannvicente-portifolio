@@ -9,7 +9,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import LoadingLittleOrganicScene from '@/three/scenes/LoadingLittleOrganicScene';
 
 import useWindowViewport from '@/hooks/useWindowViewport';
-import useLocomotiveScroll from '@/contexts/LocomotiveScrollProvider/useLocomotiveScroll';
 
 
 

@@ -1,8 +1,8 @@
 "use client";
 
+import LenisProvider from "./LenisProvider"
 import NavigationContextProvider from "./NavigationContextProvider"
 import CursorFollowerProvider from "./CursorFollowerProvider"
-import LocomotiveScrollProvider from "./LocomotiveScrollProvider"
 import PageTransitionProvider from "./PageTransitionProvider"
 
 interface ProvidersProps extends React.PropsWithChildren { }
@@ -11,11 +11,9 @@ export default function Providers({ children }: ProvidersProps) {
   return (
     <CursorFollowerProvider>
       <NavigationContextProvider>
-        {/* <LocomotiveScrollProvider> */}
-          <PageTransitionProvider>
+          <LenisProvider><PageTransitionProvider>
             {children}
-          </PageTransitionProvider>
-        {/* </LocomotiveScrollProvider> */}
+          </PageTransitionProvider></LenisProvider>
       </NavigationContextProvider>
     </CursorFollowerProvider>
   )

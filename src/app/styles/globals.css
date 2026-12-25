@@ -2,13 +2,16 @@
 @tailwind components;
 
 :root {
-  --section-padding: clamp(1rem, 3vw, 4rem);
-  --gap-padding: 1.75vw;
-  --container-padding: 3vw;
+  --section-padding: clamp(1rem, 15.625vw, 300px);
+  --gap-padding: min(1.75vw, 0.5rem);
+  --gap-padding-y: calc(var(--gap-padding) * 6);
+  --container-padding: max(1em, 17.96vw);
 
   --content-width: 1200px;
 
   --primary-color: #050505;
+  --color-alert: #ffae4c;
+
   --text-color: rgb(230, 230, 230);
   --text-color-gray: #777;
   --text-color-light: #fff;
@@ -17,9 +20,9 @@
   --text-body: max(1rem, 1.125vw);
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   :root {
-    --section-padding: 1rem;
+    --section-padding: 5rem;
     --gap-padding: 0.5rem;
     --container-padding: 1rem;
 
@@ -29,7 +32,7 @@
 
 button {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 * {
@@ -39,8 +42,10 @@ button {
 }
 
 *::selection {
-  background-color: #188bfec4;
-  color: var(--text-color-light);
+  background-color: #ffae4c;
+  color: var(--text-color-gray);
+  mix-blend-mode: darken;
+  background-blend-mode: darken;
 }
 
 *::-webkit-scrollbar {
@@ -48,29 +53,338 @@ button {
 }
 
 html {
-  background-color: var(---primary-color);
+  background-color: var(--primary-color);
 }
 
 body {
   -webkit-font-smoothing: antialiased;
 }
 
-html.lenis {
-  height: 100vh;
-  /* pointer-events: none; */
+@property --input-notch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto;
-  /* pointer-events: none; */
+
+.input-root {
+  --input-accent: #0360ff;
+  --input-accent-rgb: 3, 96, 255;
+  --input-highlight: #52aeff;
+  --input-highlight-rgb: 82, 174, 255;
 }
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+
+.input-root[data-invalid="true"] {
+  --input-accent: #ffae4c;
+  --input-accent-rgb: 255, 174, 76;
+  --input-highlight: #ffdaad;
+  --input-highlight-rgb: 255, 218, 173;
 }
-.lenis.lenis-stopped {
-  overflow: hidden;
+
+.input-wrapper {
+  --input-notch: 0px;
+  --input-stroke: 1px;
+
+  color: #777;
+
+  transition:
+    --input-notch 500ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+    color 350ms ease 250ms;
 }
-.lenis.lenis-scrolling iframe {
+
+/* Superfície principal */
+
+.input-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
   pointer-events: none;
+
+  border: var(--input-stroke) solid currentColor;
+  border-radius: inherit;
+
+  background: #080808;
+
+  transition: box-shadow 500ms ease;
+}
+
+/* Recorte radial — apenas quando existe um ícone */
+
+.input-wrapper:has(.input-icon)::before {
+  mask-image: radial-gradient(circle at 100% 0%,
+      transparent var(--input-notch),
+      #000 calc(var(--input-notch) + 0.5px));
+}
+
+/* Contorno curvo do recorte */
+
+.input-wrapper:has(.input-icon)::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: calc(var(--input-notch) + 1px);
+  height: calc(var(--input-notch) + 1px);
+
+  background: radial-gradient(circle at 100% 0%,
+      transparent var(--input-notch),
+      currentColor var(--input-notch),
+      currentColor calc(var(--input-notch) + 1px),
+      transparent calc(var(--input-notch) + 1.5px));
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 350ms ease 650ms;
+}
+
+/* Focus */
+
+.input-root[data-invalid="true"] .input-wrapper {
+  color: var(--input-accent);
+  transition-delay: 200ms, 0ms;
+}
+
+.input-wrapper:focus-within,
+.input-root[data-invalid="true"] .input-wrapper:focus-within {
+  color: var(--input-accent);
+  transition-delay: 0ms;
+}
+
+/* Expansão do recorte */
+
+.input-wrapper:has(.input-icon):focus-within {
+  --input-notch: 1.25vw;
+}
+
+
+.input-wrapper:focus-within::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* Iluminação interna */
+
+.input-wrapper:focus-within::before,
+.input-root[data-invalid="true"] .input-wrapper::before {
+  box-shadow:
+    inset 0 0 0.625vw rgba(var(--input-accent-rgb), 0.3),
+    inset 0 0 1.25vw rgba(var(--input-accent-rgb), 0.15),
+    inset -0.4167vw 0 1.25vw rgba(var(--input-highlight-rgb), 0.2),
+    0 0 0.2083vw rgba(var(--input-accent-rgb), 0.2);
+}
+
+.input-root:focus-within {
+  z-index: 30;
+}
+
+.input-root .input-error {
+  color: var(--input-accent);
+  --card-notch: 1.25vw;
+}
+
+@media (min-width: 769px) {
+
+  .input-root .input-error {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .input-root:focus-within .input-error {
+    opacity: 1;
+    transition-delay: 150ms;
+  }
+}
+
+@media (max-width: 768px) {
+  .input-wrapper:has(.input-icon):focus-within {
+    --input-notch: 1.25rem;
+  }
+
+  .input-root .input-error {
+    --card-notch: 0px;
+  }
+
+  .input-root .input-error::before {
+    mask-image: none;
+  }
+
+  .input-root .input-error::after {
+    display: none;
+  }
+
+
+}
+
+.balloon-card {
+  --card-notch: 1.0417vw;
+  --card-radius: 0.2604vw;
+  --card-border: #777;
+  --card-background: #080808;
+
+  color: var(--card-border);
+
+  transition: color 400ms ease;
+}
+
+.balloon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  border: 1px solid currentColor;
+  border-radius: var(--card-radius);
+  background: var(--card-background);
+
+  mask-image: radial-gradient(circle at 0% 100%,
+      transparent var(--card-notch),
+      #000 calc(var(--card-notch) + 0.5px));
+
+  transition: box-shadow 400ms ease;
+}
+
+/* Contorno do recorte */
+
+.balloon-card::after {
+  content: "";
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: calc(var(--card-notch) + 1px);
+  height: calc(var(--card-notch) + 1px);
+
+  background: radial-gradient(circle at 0% 100%,
+      transparent var(--card-notch),
+      currentColor var(--card-notch),
+      currentColor calc(var(--card-notch) + 1px),
+      transparent calc(var(--card-notch) + 1.5px));
+
+  pointer-events: none;
+}
+
+/* Variante iluminada */
+
+.balloon-card[data-variant="highlighted"] {
+  color: #ffae4c;
+}
+
+.balloon-card[data-variant="highlighted"]::before {
+  box-shadow:
+    inset 0 0 0.625vw rgba(255, 174, 76, 0.35),
+    inset 0 0 1.25vw rgba(255, 174, 76, 0.15),
+    inset -0.4167vw 0 1.25vw rgba(255, 174, 76, 0.2);
+}
+
+@property --button-notch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.portfolio-button {
+  --button-notch: 0px;
+  --button-accent: #0360ff;
+
+  transition:
+    --button-notch 250ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+
+/* Button surface */
+
+.portfolio-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: inherit;
+  background: #050505;
+
+  mask-image: radial-gradient(circle at 100% 50%,
+      transparent calc(var(--button-notch) - 0.5px),
+      #000 calc(var(--button-notch) + 0.5px));
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+
+  pointer-events: none;
+}
+
+/* Notch outline */
+
+.portfolio-button::after {
+  content: "";
+  position: absolute;
+
+  right: 0;
+  top: 50%;
+
+  width: calc(var(--button-notch) * 2);
+  height: calc(var(--button-notch) * 2);
+
+  transform: translate(50%, -50%);
+
+  border: 1px solid var(--button-accent);
+  border-radius: 50%;
+
+  clip-path: inset(0 50% 0 0);
+
+  opacity: 0;
+
+  transition: opacity 250ms ease 150ms;
+
+  pointer-events: none;
+}
+
+/* Hover, Focus and Loading */
+
+.portfolio-button:not(:disabled):is(:hover, :focus-visible)::before,
+.portfolio-button[data-loading="true"]::before {
+  border-color: var(--button-accent);
+
+  box-shadow:
+    inset 0 0 1.5vw rgba(3, 96, 255, 0.35),
+    inset 0 0 0.5vw rgba(3, 96, 255, 0.15);
+}
+
+/* Open notch only when an icon exists */
+
+.portfolio-button:has(.portfolio-button-icon):not(:disabled):is(:hover, :focus-visible) {
+  --button-notch: clamp(14px, 1.25vw, 24px);
+
+  transition-delay: 0ms;
+}
+
+.portfolio-button:has(.portfolio-button-icon):not(:disabled):is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* Icon transition */
+
+.portfolio-button-icon {
+  opacity: 0;
+  scale: 0.5;
+
+  transition:
+    opacity 150ms ease,
+    scale 150ms ease;
+}
+
+.portfolio-button:not(:disabled):is(:hover, :focus-visible) .portfolio-button-icon {
+  opacity: 1;
+  scale: 1;
+
+  transition-delay: 150ms;
 }
 
 @tailwind utilities;
