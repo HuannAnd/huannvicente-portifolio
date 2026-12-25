@@ -24,7 +24,7 @@ export default function BalloonSlider({
   const isLoading = useLoading()
   const projectId = useCursorProjectId()
 
-  const projects = ProjectsService.getProjects()
+  const projects = ProjectsService.getPublicProjects()
 
   const balloonRef = useRef<HTMLDivElement>(null)
   const imageWrapperRef = useRef<HTMLDivElement>(null)
@@ -70,7 +70,6 @@ export default function BalloonSlider({
 
     const tracks = [imageWrapper, textWrapper]
 
-    // Evita atravessar todos os slides na primeira aparição
     if (!initialized.current) {
       gsap.set(tracks, {
         yPercent: -index * 100,
@@ -79,7 +78,6 @@ export default function BalloonSlider({
       initialized.current = true
     }
 
-    // Sincroniza os dois sliders
     timeline
       .to(balloon, {
         autoAlpha: 1,

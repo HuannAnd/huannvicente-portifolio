@@ -1,5 +1,8 @@
+export type ProjectVisibility = "public" | "unlisted" | "private"
+
 export interface IProjectData {
   id: number
+  visibility: ProjectVisibility
   slug: string
   name: string
   site_url: string | null

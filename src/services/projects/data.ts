@@ -1,6 +1,5 @@
 import { IProjectData } from "./type";
 
-// Categorias informadas no layout de referência; opcionais nos outros projetos.
 type PortfolioProject = IProjectData & {
   category?: "Development and Design" | "Design";
 };
@@ -10,6 +9,7 @@ const projects: PortfolioProject[] = [
     name: "Warren Interview",
     id: 599657419,
     slug: "warren",
+    visibility: "unlisted",
     poster: "/projects/warren/poster.png",
     images: ["/projects/warren/1.jpg", "/projects/warren/2.jpg"],
     video: "/projects/warren/video.mp4",
@@ -25,6 +25,7 @@ const projects: PortfolioProject[] = [
     name: "Mercantte",
     id: 624459441,
     slug: "mercantte",
+    visibility: "public",
     poster: "/projects/mercantte/poster.webp",
     images: ["/projects/mercantte/1.jpg", "/projects/mercantte/2.jpg"],
     isInMaintenance: false,
@@ -39,6 +40,7 @@ const projects: PortfolioProject[] = [
     name: "Vitals App",
     id: 1001,
     slug: "vitals",
+    visibility: "public",
     poster: "/projects/vitals/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -53,6 +55,7 @@ const projects: PortfolioProject[] = [
     name: "IMPA Tech reworking",
     id: 1002,
     slug: "impa-tech",
+    visibility: "public",
     poster: "/projects/impa-tech/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -67,6 +70,7 @@ const projects: PortfolioProject[] = [
     name: "Synergy",
     id: 1003,
     slug: "synergy",
+    visibility: "public",
     poster: "/projects/synergy/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -81,6 +85,7 @@ const projects: PortfolioProject[] = [
     name: "Invilla reworking",
     id: 1004,
     slug: "invilla",
+    visibility: "unlisted",
     poster: "/projects/invilla/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -95,6 +100,7 @@ const projects: PortfolioProject[] = [
     name: "Wilderlee Landing page",
     id: 51515151,
     slug: "wilderlee",
+    visibility: "public",
     poster: "/projects/wilderlee/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -109,6 +115,7 @@ const projects: PortfolioProject[] = [
     name: "Deli Bliss",
     id: 1005,
     slug: "deli-bliss",
+    visibility: "public",
     poster: "/projects/deli-bliss/poster.webp",
     images: [],
     isInMaintenance: false,
@@ -123,6 +130,7 @@ const projects: PortfolioProject[] = [
     name: "Destiny News",
     id: 1006,
     slug: "destiny-news",
+    visibility: "public",
     poster: "/projects/destiny-news/poster.webp",
     images: [],
     isInMaintenance: false,

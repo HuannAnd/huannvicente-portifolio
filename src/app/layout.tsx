@@ -3,9 +3,11 @@ import './styles/globals.css'
 import './styles/typography.css'
 
 import localFont from "next/font/local"
+import { Metadata } from "next"
 
 import Cursor from '@/components/Cursor'
 import Providers from '@/contexts/Providers'
+import PersonSchema from "@/components/PersonSchema"
 
 const alteFont = localFont({
   src: [
@@ -22,22 +24,27 @@ const alteFont = localFont({
   ],
   display: "swap",
   variable: "--font-alte",
-
 })
 
-export const metadata = {
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL! || "http://localhost:3000"),
   title: {
-    default: "Portfolio",
-    template: "%s | Huann Vicente"
+    default: "Desenvolvedor Fullstack",
+    template: "%s - Huann Vicente"
   },
-  description: 'Portfolio created by Huann Vicente, with TailwindCSS and Next.js',
+  description: 'Focado em micro-interações e interfaces de usuários desenvolvo aplicações há mais de 5 anos.',
   openGraph: {
     title: "Portfolio",
     description: "A different Next.js portfolio approach, simple, conceptive and smart.",
     siteName: "Huann Vicente",
     locale: "pt-BR",
     type: "website"
-  }
+  },
+  authors: [
+    {
+      name: "Huann Vicente Vasconcelos Silva",
+    }
+  ]
 }
 
 export default function RootLayout({
@@ -50,6 +57,7 @@ export default function RootLayout({
       <body className={`${alteFont.variable} w-screen overflow-x-hidden font-montserrat min-h-screen relative `}>
         <Providers>
           {/* <Hamburger /> */}
+          <PersonSchema />
           <Cursor />
           {children}
         </Providers>

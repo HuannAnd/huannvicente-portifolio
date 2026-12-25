@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import LettersSlideInOnView from "@/components/LettersSlideInOnView";
 import { Button } from "@/components/Button"
@@ -17,8 +17,10 @@ interface Props {
 
 export default function ClientProjects({ projects }: Props) {
   const ref = useRef(null)
-  const displayableProjects = 6
-  const restProjects = projects.length - displayableProjects
+  const [expanded, setExpanded] = useState(false)
+  const displayableProjects = 4
+  const restProjects = Math.max(0, projects.length - displayableProjects)
+  const visibleProjects = expanded ? projects : projects.slice(0, displayableProjects)
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -82,14 +84,19 @@ export default function ClientProjects({ projects }: Props) {
       <div className="pt-@section @mobileAndTablet:pt-8">
         <h5 className="mix-blend-difference mb-4 w-max text-@white-100 uppercase">TRABALHOS</h5>
         <div className="h-auto w-full flex flex-col">
-          {projects.slice(0, displayableProjects).map((x, i) => <Project {...x} key={`Project_${i}`} />)}
+          {visibleProjects.map((x, i) => <Project {...x} key={`Project_${i}`} />)}
         </div>
-        <Button.Root className="mx-auto block w-[25%] mt-8">
-          <Button.Label>
-            Ver Mais
-          </Button.Label>
-          <Button.Icon>{restProjects}</Button.Icon>
-        </Button.Root>
+        {restProjects > 0 && (
+          <Button.Root
+            className="mx-auto block w-[25%] mt-8"
+            aria-expanded={expanded}
+            aria-controls="public-projects-list"
+            onClick={() => setExpanded(previous => !previous)}
+          >
+            <Button.Label>{expanded ? "Ver Menos" : "Ver Mais"}</Button.Label>
+            {!expanded && <Button.Icon>{restProjects}</Button.Icon>}
+          </Button.Root>
+        )}
       </div>
     </section>
   )

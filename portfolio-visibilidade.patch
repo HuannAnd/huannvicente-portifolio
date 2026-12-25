@@ -1,0 +1,679 @@
+diff --git a/src/app/(home)/layouts/Projects/Projects.client.tsx b/src/app/(home)/layouts/Projects/Projects.client.tsx
+index 07e1314..0a8548b 100644
+--- a/src/app/(home)/layouts/Projects/Projects.client.tsx
++++ b/src/app/(home)/layouts/Projects/Projects.client.tsx
+@@ -1,6 +1,6 @@
+ 'use client';
+ 
+-import { useLayoutEffect, useRef } from "react";
++import { useLayoutEffect, useRef, useState } from "react";
+ 
+ import LettersSlideInOnView from "@/components/LettersSlideInOnView";
+ import { Button } from "@/components/Button"
+@@ -18,7 +18,9 @@ interface Props {
+ export default function ClientProjects({ projects }: Props) {
+   const ref = useRef(null)
+   const displayableProjects = 6
+-  const restProjects = projects.length - displayableProjects
++  const [expanded, setExpanded] = useState(false)
++  const restProjects = Math.max(0, projects.length - displayableProjects)
++  const visibleProjects = expanded ? projects : projects.slice(0, displayableProjects)
+ 
+   useLayoutEffect(() => {
+     gsap.registerPlugin(ScrollTrigger)
+@@ -81,15 +83,20 @@ export default function ClientProjects({ projects }: Props) {
+       </LettersSlideInOnView>
+       <div className="pt-@section @mobileAndTablet:pt-8">
+         <h5 className="mix-blend-difference mb-4 w-max text-@white-100 uppercase">TRABALHOS</h5>
+-        <div className="h-auto w-full flex flex-col">
+-          {projects.slice(0, displayableProjects).map((x, i) => <Project {...x} key={`Project_${i}`} />)}
++        <div id="public-projects-list" className="h-auto w-full flex flex-col">
++          {visibleProjects.map(project => <Project {...project} key={project.id} />)}
+         </div>
+-        <Button.Root className="mx-auto block w-[25%] mt-8">
+-          <Button.Label>
+-            Ver Mais
+-          </Button.Label>
+-          <Button.Icon>{restProjects}</Button.Icon>
+-        </Button.Root>
++        {restProjects > 0 && (
++          <Button.Root
++            className="mx-auto block w-[25%] mt-8"
++            aria-expanded={expanded}
++            aria-controls="public-projects-list"
++            onClick={() => setExpanded(previous => !previous)}
++          >
++            <Button.Label>{expanded ? "Ver Menos" : "Ver Mais"}</Button.Label>
++            {!expanded && <Button.Icon>{restProjects}</Button.Icon>}
++          </Button.Root>
++        )}
+       </div>
+     </section>
+   )
+diff --git a/src/app/(home)/layouts/Projects/Projects.server.tsx b/src/app/(home)/layouts/Projects/Projects.server.tsx
+index 32b5cab..cc65f26 100644
+--- a/src/app/(home)/layouts/Projects/Projects.server.tsx
++++ b/src/app/(home)/layouts/Projects/Projects.server.tsx
+@@ -1,3 +1,6 @@
+-import { projects } from "@/services/projects"
++import { getPublicProjects } from "@/services/projects"
+ import ClientProjects from "./Projects.client"
+-export default function ServerProjects() { return <ClientProjects projects={projects} /> }
++
++export default function ServerProjects() {
++  return <ClientProjects projects={getPublicProjects()} />
++}
+diff --git a/src/app/(repository)/repository/_layouts/NextProject.tsx b/src/app/(repository)/repository/_layouts/NextProject.tsx
+index 96ddaff..d0b3471 100644
+--- a/src/app/(repository)/repository/_layouts/NextProject.tsx
++++ b/src/app/(repository)/repository/_layouts/NextProject.tsx
+@@ -1,12 +1,17 @@
++import { getNextPublicProject } from "@/services/projects"
+ import ProjectLink from "./ProjectLink"
+ 
+ interface Props {
+-  title: string
+-  href: string
+-  image: string
++  currentSlug: string
+ }
+ 
+-export default function NextProject({ title, href, image }: Props) {
++export default function NextProject({ currentSlug }: Props) {
++  const project = getNextPublicProject(currentSlug)
++  if (!project) return null
++
++  const { name: title, poster: image, slug } = project
++  const href = `/repository/${slug}`
++
+   return (
+     <section aria-label="Próximo projeto" className="flex justify-center pt-@section">
+       <ProjectLink
+diff --git a/src/app/(repository)/repository/deli-bliss/page.tsx b/src/app/(repository)/repository/deli-bliss/page.tsx
+index 63c2850..b9ad792 100644
+--- a/src/app/(repository)/repository/deli-bliss/page.tsx
++++ b/src/app/(repository)/repository/deli-bliss/page.tsx
+@@ -1,15 +1,19 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("deli-bliss", {
+   title: "Deli Bliss",
+   description: "Experiência visual da Deli Bliss com foco em imagem e vídeo.",
+-}
++})
+ 
+ export default function DeliBlissPage() {
++  requireAccessibleProject("deli-bliss")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -29,11 +33,7 @@ export default function DeliBlissPage() {
+           alt="Prévia de Deli Bliss"
+         />
+ 
+-        <NextProject
+-          title="Destiny News"
+-          href="/repository/destiny-news"
+-          image="/projects/destiny-news/poster.webp"
+-        />
++        <NextProject currentSlug="deli-bliss" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/destiny-news/page.tsx b/src/app/(repository)/repository/destiny-news/page.tsx
+index 46d3690..d37a695 100644
+--- a/src/app/(repository)/repository/destiny-news/page.tsx
++++ b/src/app/(repository)/repository/destiny-news/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ import Snapshots from "../_layouts/Snapshots"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("destiny-news", {
+   title: "Destiny News",
+   description: "Conceito de portal editorial para notícias de Destiny.",
+-}
++})
+ 
+ export default function DestinyNewsPage() {
++  requireAccessibleProject("destiny-news")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -40,11 +44,7 @@ export default function DestinyNewsPage() {
+           ></video>       
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Warren Interview"
+-          href="/repository/warren"
+-          image="/projects/warren/poster.png"
+-        />
++        <NextProject currentSlug="destiny-news" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/impa-tech/page.tsx b/src/app/(repository)/repository/impa-tech/page.tsx
+index 0907fd7..28e34b0 100644
+--- a/src/app/(repository)/repository/impa-tech/page.tsx
++++ b/src/app/(repository)/repository/impa-tech/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ import Snapshots from "../_layouts/Snapshots"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("impa-tech", {
+   title: "IMPA Tech reworking",
+   description: "Reinterpretação do site institucional do IMPA Tech.",
+-}
++})
+ 
+ export default function ImpaTechPage() {
++  requireAccessibleProject("impa-tech")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -34,11 +38,7 @@ export default function ImpaTechPage() {
+           <img className="" src="/projects/impa-tech/not-found.jpg" />
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Vitals App"
+-          href="/repository/vitals"
+-          image="/projects/vitals/poster.webp"
+-        />
++        <NextProject currentSlug="impa-tech" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/invilla/page.tsx b/src/app/(repository)/repository/invilla/page.tsx
+index 71b1db4..a6a891f 100644
+--- a/src/app/(repository)/repository/invilla/page.tsx
++++ b/src/app/(repository)/repository/invilla/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ import Snapshots from "../_layouts/Snapshots"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("invilla", {
+   title: "Invilla reworking",
+   description: "Releitura visual da Invilla com uma identidade marcante.",
+-}
++})
+ 
+ export default function InvillaPage() {
++  requireAccessibleProject("invilla")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -34,11 +38,7 @@ export default function InvillaPage() {
+           <img className="w-full" src="/projects/invilla/1.png" alt="Tela mobile do site da Invillia" />
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Wilderlee Landing page"
+-          href="/repository/wilderlee"
+-          image="/projects/wilderlee/poster.webp"
+-        />
++        <NextProject currentSlug="invilla" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/mercantte/page.tsx b/src/app/(repository)/repository/mercantte/page.tsx
+index a60dbcb..85c8e75 100644
+--- a/src/app/(repository)/repository/mercantte/page.tsx
++++ b/src/app/(repository)/repository/mercantte/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import Snapshots from "../_layouts/Snapshots"
+ import NextProject from "../_layouts/NextProject"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("mercantte", {
+   title: "Mercantte",
+   description: "Site de plantas descobertas pelo mundo ao redor.",
+-}
++})
+ 
+ export default function MercanttePage() {
++  requireAccessibleProject("mercantte")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -36,11 +40,7 @@ export default function MercanttePage() {
+           <img src="/projects/mercantte/2.jpg" alt="Interface de Mercantte — 1" loading="lazy" />
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Synergy"
+-          href="/repository/synergy"
+-          image="/projects/synergy/poster.webp"
+-        />
++        <NextProject currentSlug="mercantte" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/synergy/page.tsx b/src/app/(repository)/repository/synergy/page.tsx
+index 565d631..9c16b01 100644
+--- a/src/app/(repository)/repository/synergy/page.tsx
++++ b/src/app/(repository)/repository/synergy/page.tsx
+@@ -1,15 +1,19 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("synergy", {
+   title: "Synergy",
+   description: "Portfólio criativo com uma identidade visual expressiva.",
+-}
++})
+ 
+ export default function SynergyPage() {
++  requireAccessibleProject("synergy")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -29,11 +33,7 @@ export default function SynergyPage() {
+           alt="Prévia de Synergy"
+         />
+ 
+-        <NextProject
+-          title="IMPA Tech reworking"
+-          href="/repository/impa-tech"
+-          image="/projects/impa-tech/poster.webp"
+-        />
++        <NextProject currentSlug="synergy" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/vitals/page.tsx b/src/app/(repository)/repository/vitals/page.tsx
+index 0a00906..4ab89b5 100644
+--- a/src/app/(repository)/repository/vitals/page.tsx
++++ b/src/app/(repository)/repository/vitals/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ import Snapshots from "../_layouts/Snapshots"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("vitals", {
+   title: "Vitals App",
+   description: "Design digital voltado à saúde e à performance.",
+-}
++})
+ 
+ export default function VitalsPage() {
++  requireAccessibleProject("vitals")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -43,11 +47,7 @@ export default function VitalsPage() {
+           />
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Invilla reworking"
+-          href="/repository/invilla"
+-          image="/projects/invilla/poster.webp"
+-        />
++        <NextProject currentSlug="vitals" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/warren/page.tsx b/src/app/(repository)/repository/warren/page.tsx
+index fc820d0..e292559 100644
+--- a/src/app/(repository)/repository/warren/page.tsx
++++ b/src/app/(repository)/repository/warren/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import Snapshots from "../_layouts/Snapshots"
+ import NextProject from "../_layouts/NextProject"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("warren", {
+   title: "Warren Interview",
+   description: "Site criado para uma entrevista da empresa Warren LTDA.",
+-}
++})
+ 
+ export default function WarrenPage() {
++  requireAccessibleProject("warren")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -40,11 +44,7 @@ export default function WarrenPage() {
+ 
+         <img className="px-@container pt-@section" src="/projects/warren/mobile.jpg" alt="Interface de Warren Interview — Mobile version" loading="lazy" />
+ 
+-        <NextProject
+-          title="Mercantte"
+-          href="/repository/mercantte"
+-          image="/projects/mercantte/poster.webp"
+-        />
++        <NextProject currentSlug="warren" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/(repository)/repository/wilderlee/page.tsx b/src/app/(repository)/repository/wilderlee/page.tsx
+index b745317..b590e0d 100644
+--- a/src/app/(repository)/repository/wilderlee/page.tsx
++++ b/src/app/(repository)/repository/wilderlee/page.tsx
+@@ -1,3 +1,5 @@
++import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
++
+ import GeneralInfo from "../_layouts/GeneralInfo"
+ import Content from "../_layouts/Content"
+ import Summary from "../_layouts/Summary"
+@@ -5,12 +7,14 @@ import LiveSite from "../_layouts/LiveSite"
+ import NextProject from "../_layouts/NextProject"
+ import Snapshots from "../_layouts/Snapshots"
+ 
+-export const metadata = {
++export const metadata = getProjectMetadata("wilderlee", {
+   title: "Wilderlee Landing page",
+   description: "Landing page criada para um personal trainer.",
+-}
++})
+ 
+ export default function WilderleePage() {
++  requireAccessibleProject("wilderlee")
++
+   return (
+     <>
+       <GeneralInfo
+@@ -46,11 +50,7 @@ export default function WilderleePage() {
+           <img className="px-@gap w-full" src="/projects/wilderlee/mobile2.jpg" alt="" />
+         </Snapshots>
+ 
+-        <NextProject
+-          title="Deli Bliss"
+-          href="/repository/deli-bliss"
+-          image="/projects/deli-bliss/poster.webp"
+-        />
++        <NextProject currentSlug="wilderlee" />
+       </Content>
+     </>
+   )
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+new file mode 100644
+index 0000000..8e8b765
+--- /dev/null
++++ b/src/app/sitemap.ts
+@@ -0,0 +1,21 @@
++import type { MetadataRoute } from "next"
++import { getPublicProjects } from "@/services/projects"
++
++export default function sitemap(): MetadataRoute.Sitemap {
++  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ||
++    (process.env.VERCEL_PROJECT_PRODUCTION_URL
++      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
++      : undefined)
++
++  // Sem domínio configurado, não publica URLs de preview ou de localhost.
++  if (!siteUrl) return []
++
++  const baseUrl = new URL(siteUrl).origin
++
++  return [
++    { url: baseUrl },
++    ...getPublicProjects().map(project => ({
++      url: `${baseUrl}/repository/${project.slug}`,
++    })),
++  ]
++}
+diff --git a/src/components/BallonSlider/index.tsx b/src/components/BallonSlider/index.tsx
+index c83e552..b55f101 100644
+--- a/src/components/BallonSlider/index.tsx
++++ b/src/components/BallonSlider/index.tsx
+@@ -24,7 +24,7 @@ export default function BalloonSlider({
+   const isLoading = useLoading()
+   const projectId = useCursorProjectId()
+ 
+-  const projects = ProjectsService.getProjects()
++  const projects = ProjectsService.getPublicProjects()
+ 
+   const balloonRef = useRef<HTMLDivElement>(null)
+   const imageWrapperRef = useRef<HTMLDivElement>(null)
+diff --git a/src/components/Slider/index.tsx b/src/components/Slider/index.tsx
+index fb68bc2..b70656b 100644
+--- a/src/components/Slider/index.tsx
++++ b/src/components/Slider/index.tsx
+@@ -16,7 +16,7 @@ interface Props {
+ 
+ export default function Slider({ }: Props) {
+   const isLoading = useLoading()
+-  const projects = ProjectsService.getProjects()
++  const projects = ProjectsService.getPublicProjects()
+   const ref = useRef<HTMLDivElement>(null)
+ 
+   const projectId = useCursorProjectId()
+diff --git a/src/services/projects/data.ts b/src/services/projects/data.ts
+index e9ad1a0..f6fd38e 100644
+--- a/src/services/projects/data.ts
++++ b/src/services/projects/data.ts
+@@ -10,6 +10,7 @@ const projects: PortfolioProject[] = [
+     name: "Warren Interview",
+     id: 599657419,
+     slug: "warren",
++    visibility: "unlisted",
+     poster: "/projects/warren/poster.png",
+     images: ["/projects/warren/1.jpg", "/projects/warren/2.jpg"],
+     video: "/projects/warren/video.mp4",
+@@ -25,6 +26,7 @@ const projects: PortfolioProject[] = [
+     name: "Mercantte",
+     id: 624459441,
+     slug: "mercantte",
++    visibility: "public",
+     poster: "/projects/mercantte/poster.webp",
+     images: ["/projects/mercantte/1.jpg", "/projects/mercantte/2.jpg"],
+     isInMaintenance: false,
+@@ -39,6 +41,7 @@ const projects: PortfolioProject[] = [
+     name: "Vitals App",
+     id: 1001,
+     slug: "vitals",
++    visibility: "public",
+     poster: "/projects/vitals/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -53,6 +56,7 @@ const projects: PortfolioProject[] = [
+     name: "IMPA Tech reworking",
+     id: 1002,
+     slug: "impa-tech",
++    visibility: "public",
+     poster: "/projects/impa-tech/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -67,6 +71,7 @@ const projects: PortfolioProject[] = [
+     name: "Synergy",
+     id: 1003,
+     slug: "synergy",
++    visibility: "public",
+     poster: "/projects/synergy/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -81,6 +86,7 @@ const projects: PortfolioProject[] = [
+     name: "Invilla reworking",
+     id: 1004,
+     slug: "invilla",
++    visibility: "unlisted",
+     poster: "/projects/invilla/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -95,6 +101,7 @@ const projects: PortfolioProject[] = [
+     name: "Wilderlee Landing page",
+     id: 51515151,
+     slug: "wilderlee",
++    visibility: "public",
+     poster: "/projects/wilderlee/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -109,6 +116,7 @@ const projects: PortfolioProject[] = [
+     name: "Deli Bliss",
+     id: 1005,
+     slug: "deli-bliss",
++    visibility: "public",
+     poster: "/projects/deli-bliss/poster.webp",
+     images: [],
+     isInMaintenance: false,
+@@ -123,6 +131,7 @@ const projects: PortfolioProject[] = [
+     name: "Destiny News",
+     id: 1006,
+     slug: "destiny-news",
++    visibility: "public",
+     poster: "/projects/destiny-news/poster.webp",
+     images: [],
+     isInMaintenance: false,
+diff --git a/src/services/projects/index.ts b/src/services/projects/index.ts
+index 95dc389..0a3560d 100644
+--- a/src/services/projects/index.ts
++++ b/src/services/projects/index.ts
+@@ -1,5 +1,48 @@
+ import data from "./data"
++
+ export const projects = data
++
++const publicProjects = projects.filter(project => project.visibility === "public")
++
++export const getPublicProjects = () => publicProjects
+ export const getProjectBySlug = (slug: string) => projects.find(p => p.slug === slug)
+ export const getProjectById = (id: number) => projects.find(p => p.id === id)
+-export default { getProjects: () => projects }
++
++// Preserva a ordem original dos cards "Próximo projeto", sem interferir na Home.
++const navigationOrder = [
++  "warren",
++  "mercantte",
++  "synergy",
++  "impa-tech",
++  "vitals",
++  "invilla",
++  "wilderlee",
++  "deli-bliss",
++  "destiny-news",
++]
++
++// Inclui novos projetos automaticamente se ainda não estiverem na ordem manual.
++const navigationSlugs = [
++  ...navigationOrder,
++  ...projects.map(project => project.slug).filter(slug => !navigationOrder.includes(slug)),
++]
++
++export function getNextPublicProject(currentSlug: string) {
++  const currentIndex = navigationSlugs.indexOf(currentSlug)
++
++  for (let offset = 1; offset <= navigationSlugs.length; offset++) {
++    const slug = navigationSlugs[(currentIndex + offset) % navigationSlugs.length]
++    if (slug === currentSlug) continue
++
++    const project = publicProjects.find(item => item.slug === slug)
++    if (project) return project
++  }
++
++  return undefined
++}
++
++export default {
++  getProjects: () => projects,
++  getPublicProjects,
++  getNextPublicProject,
++}
+diff --git a/src/services/projects/route.ts b/src/services/projects/route.ts
+new file mode 100644
+index 0000000..345a600
+--- /dev/null
++++ b/src/services/projects/route.ts
+@@ -0,0 +1,29 @@
++import type { Metadata } from "next"
++import { notFound } from "next/navigation"
++
++import { getProjectBySlug } from "./index"
++
++// Use nas páginas individuais, que continuam sendo Server Components.
++export function getProjectMetadata(slug: string, metadata: Metadata): Metadata {
++  const project = getProjectBySlug(slug)
++
++  if (project?.visibility === "public") return metadata
++
++  return {
++    ...metadata,
++    robots: {
++      index: false,
++      follow: false,
++    },
++  }
++}
++
++export function requireAccessibleProject(slug: string) {
++  const project = getProjectBySlug(slug)
++
++  if (!project || project.visibility === "private") {
++    notFound()
++  }
++
++  return project
++}
+diff --git a/src/services/projects/type.ts b/src/services/projects/type.ts
+index d742091..3f6be42 100644
+--- a/src/services/projects/type.ts
++++ b/src/services/projects/type.ts
+@@ -1,4 +1,7 @@
++export type ProjectVisibility = "public" | "unlisted" | "private"
++
+ export interface IProjectData {
++  visibility: ProjectVisibility
+   id: number
+   slug: string
+   name: string
