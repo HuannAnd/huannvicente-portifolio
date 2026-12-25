@@ -23,14 +23,14 @@ export const metadata = getProjectMetadata("mercantte", {
     locale: "pt-BR",
     images: [
       {
-        url: project.poster,
+        url: project.opengraph,
         alt: project.name,
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: [project.poster]
+    images: [project.opengraph]
   }
 })
 

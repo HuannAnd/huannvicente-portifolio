@@ -22,7 +22,7 @@ export const metadata = getProjectMetadata(
     }],
     openGraph: {
       images: [{
-        url: project.poster,
+        url: project.opengraph,
         alt: project.name
       }],
       title: "Warren Dashboard (Entrevista) - Huann Vicente",
@@ -33,7 +33,7 @@ export const metadata = getProjectMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      images: [project.poster]
+      images: [project.opengraph]
     }
   }
 )

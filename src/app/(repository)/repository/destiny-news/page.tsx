@@ -29,14 +29,14 @@ export const metadata = getProjectMetadata("destiny-news", {
     locale: "pt_BR",
     images: [
       {
-        url: project.poster,
+        url: project.opengraph,
         alt: project.name
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    images: [project.poster]
+    images: [project.opengraph]
   }
 })
 
