@@ -4,10 +4,34 @@ import LiveSite from "../_layouts/LiveSite"
 import NextProject from "../_layouts/NextProject"
 
 import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
+import { getProjectBySlug } from "@/services/projects"
+
+const project = getProjectBySlug("deli-bliss")!
 
 export const metadata = getProjectMetadata("deli-bliss", {
   title: "Deli Bliss",
   description: "Experiência visual da Deli Bliss com foco em imagem e vídeo.",
+  authors: [
+    {
+      name: "Huann Vicente",
+      url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")
+    }
+  ],
+  openGraph: {
+    title: "Deli Bliss sweets",
+    description: "",
+    type: "website",
+    locale: "pt-BR",
+    images: [
+      {
+        url: project.poster,
+        alt: project.name
+      }
+    ]
+  },
+  twitter: {
+    images: [project.poster]
+  }
 })
 
 export default function DeliBlissPage() {

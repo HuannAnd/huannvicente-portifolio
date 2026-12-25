@@ -5,10 +5,35 @@ import NextProject from "../_layouts/NextProject"
 import Snapshots from "../_layouts/Snapshots"
 
 import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
+import { getProjectBySlug } from "@/services/projects"
+
+const project = getProjectBySlug("impa-tech")!
 
 export const metadata = getProjectMetadata("impa-tech", {
   title: "IMPA Tech reworking",
   description: "Reinterpretação do site institucional do IMPA Tech.",
+  authors: [
+    {
+      name: "Huann Vicente",
+      url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")
+    }
+  ],
+  openGraph: {
+    title: "IMPA Tech Portal - Huann Vicente",
+    description: "Reeleitura do site institucional do IMPA Tech criado utilizando os elementos do design da própria marca. Releitura feita por Huann Vicente.",
+    type: "website",
+    locale: "pt-BR",
+    images: [
+      {
+        url: project.poster,
+        alt: project.name
+      }
+    ],
+
+  },
+  twitter: {
+    images: [project.poster]
+  }
 })
 
 export default function ImpaTechPage() {

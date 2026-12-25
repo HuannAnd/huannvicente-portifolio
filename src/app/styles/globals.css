@@ -10,6 +10,8 @@
   --content-width: 1200px;
 
   --primary-color: #050505;
+  --color-alert: #ffae4c;
+
   --text-color: rgb(230, 230, 230);
   --text-color-gray: #777;
   --text-color-light: #fff;
@@ -33,10 +35,6 @@ button {
   font-weight: 400;
 }
 
-::selection {
-  background: red;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -44,8 +42,10 @@ button {
 }
 
 *::selection {
-  background-color: #188bfec4;
-  color: var(--text-color-light);
+  background-color: #ffae4c;
+  color: var(--text-color-gray);
+  mix-blend-mode: darken;
+  background-blend-mode: darken;
 }
 
 *::-webkit-scrollbar {

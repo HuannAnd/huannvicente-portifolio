@@ -5,9 +5,37 @@ import NextProject from "../_layouts/NextProject"
 import Snapshots from "../_layouts/Snapshots"
 
 import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
+import { getProjectBySlug } from "@/services/projects"
+
+const project = getProjectBySlug("wilderlee")!
 export const metadata = getProjectMetadata("wilderlee", {
   title: "Wilderlee Landing page",
   description: "Landing page criada para um personal trainer.",
+  authors: [
+    {
+      name: "Huann Vicente",
+      url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")
+    },
+    {
+      name: "Douglas Rodrigues",
+      url: new URL("https://www.linkedin.com/in/douglas-rodrigues-310128276/")
+    }
+  ],
+  openGraph: {
+    title: "Wilderlee Landing Page - Huann Vicente",
+    description: "Landing page feita para um cliente que reúne aspectos da academia de forma inteligente e chamativa. Criado por Huann Vicente e Douglas Rodrigues.",
+    type: "website",
+    locale: "pt-BR",
+    images: [
+      {
+        url: project.poster,
+        alt: project.name
+      }
+    ]
+  },
+  twitter: {
+    images: [project.poster]
+  }
 })
 
 export default function WilderleePage() {

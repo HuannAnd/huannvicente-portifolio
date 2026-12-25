@@ -26,9 +26,10 @@ function Project({
   ...props
 }: ProjectProps) {
   const setCursor = useSetCursor()
-  const { width} = useWindowViewport()
+  const { width } = useWindowViewport()
 
   const isMobile = width <= 768
+
 
   const redirectWithPageTransitionTo = useRedirectWithPageTransition()
 
@@ -66,7 +67,7 @@ function Project({
       <div className="flex @desktop:flex-row @mobileAndTablet:flex-col w-full @desktop:items-center @mobileAndTablet:px-@container justify-between">
         <h3 className="duration-300 @desktop:group-hover/item:text-@white-100 @mobileAndTablet:mb-2 @desktop:text-[#232323] @mobileAndTablet:text-@white-100 ease-smooth truncate">{name}</h3>
         <h5 className="absolute @mobileAndTablet:text-[11px] @mobileAndTablet:mb-8 @desktop:right-@gap @mobileAndTablet:relative">{tags}</h5>
-        {isMobile && <p>{cursorText}</p> }
+        {isMobile && <p>{cursorText}</p>}
       </div>
     </div >
   );

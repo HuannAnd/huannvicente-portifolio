@@ -5,27 +5,35 @@ import Snapshots from "../_layouts/Snapshots"
 import NextProject from "../_layouts/NextProject"
 
 import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
+import { getProjectBySlug } from "@/services/projects"
 
 const domainUrl = "https://huannvicente-portifolio.vercel.app"
+
+const project = getProjectBySlug("warren")!
 
 export const metadata = getProjectMetadata(
   "warren",
   {
     title: "Warren Interview",
-    description: "Site criado para uma entrevista da empresa Warren .",
+    description: "Site criado para uma entrevista da empresa Warren. A reeleitura do design foi feita por Huann Vicente.",
     authors: [{
       name: "Huann Vicente",
-      url: domainUrl
+      url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")
     }],
     openGraph: {
       images: [{
-        url: `${domainUrl}/projects/warren/poster.png`,
-        alt: "Warren Interview - Teste entrevista de Huann Vicente"
+        url: project.poster,
+        alt: project.name
       }],
-      title: "Warren Interview - Huann Vicente",
+      title: "Warren Dashboard (Entrevista) - Huann Vicente",
       locale: "pt-BR",
-      type: "website"
+      type: "website",
+      description: "Site criado para uma entrevista da empresa Warren. A reeleitura do design foi feita por Huann Vicente.",
     },
+    twitter: {
+      card: "summary_large_image",
+      images: [project.poster]
+    }
   }
 )
 

@@ -11,8 +11,12 @@ const project = getProjectBySlug("mercantte")!
 export const metadata = getProjectMetadata("mercantte", {
   title: "Mercantte",
   description: "Site de plantas descobertas pelo mundo ao redor.",
+  authors: [{
+    name: "Huann Vicente", 
+    url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")
+  }],
   openGraph: {
-    title: "Mercantte",
+    title: "Mercantte - Huann Vicente",
     description: "Projeto que consome diversas plantas ao redor do mundo. criado por Huann Vicente.",
     type: "website",
     locale: "pt-BR",

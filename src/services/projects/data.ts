@@ -49,7 +49,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Identidade visual minimalista, com fundo escuro e iluminação em tons quentes.",
     objetive_text: "Conceito de interface para a apresentação de uma solução de saúde e performance.",
     cursorText: "Design digital voltado à saúde e à performance.",
-    category: "Design",
+    category: "Development and Design",
   },
   {
     name: "IMPA Tech reworking",
@@ -79,7 +79,7 @@ const projects: PortfolioProject[] = [
     design_concept_text: "Composição visual que combina cores expressivas, elementos gráficos modulares e balões de texto.",
     objetive_text: "Explorar uma linguagem visual para um portfólio de serviços digitais.",
     cursorText: "Portfólio criativo com uma identidade visual expressiva.",
-    category: "Design",
+    category: "Development and Design",
   },
   {
     name: "Invilla reworking",

@@ -84,7 +84,7 @@ export default function ClientProjects({ projects }: Props) {
       <div className="pt-@section @mobileAndTablet:pt-8">
         <h5 className="mix-blend-difference mb-4 w-max text-@white-100 uppercase">TRABALHOS</h5>
         <div className="h-auto w-full flex flex-col">
-          {visibleProjects.map((x, i) => <Project {...x} key={`Project_${i}`} />)}
+          {visibleProjects.map((x, i) => <Project {...x} tags={x.category} key={`Project_${i}`} />)}
         </div>
         {restProjects > 0 && (
           <Button.Root

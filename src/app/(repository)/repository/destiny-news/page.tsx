@@ -5,21 +5,46 @@ import NextProject from "../_layouts/NextProject"
 import Snapshots from "../_layouts/Snapshots"
 
 import { getProjectMetadata, requireAccessibleProject } from "@/services/projects/route"
+import { getProjectBySlug } from "@/services/projects"
+
+const project = getProjectBySlug("destiny-news")!
 
 export const metadata = getProjectMetadata("destiny-news", {
   title: "Destiny News",
   description: "Conceito de portal editorial para notícias de Destiny.",
+  authors: [
+    {
+      name: "Huann Vicente",
+      url: new URL(
+        process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+      )
+    }
+  ],
+  openGraph: {
+    title: "Bungie Destiny Portal - Huann Vicente",
+    description:
+      "Conceito de portal editorial dedicado ao universo de Destiny, reunindo notícias, atualizações e conteúdos sobre o jogo em uma experiência digital imersiva, com identidade visual inspirada no universo da franquia.",
+    type: "website",
+    locale: "pt_BR",
+    images: [
+      {
+        url: project.poster,
+        alt: project.name
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [project.poster]
+  }
 })
-
-
 
 export default function DestinyNewsPage() {
   requireAccessibleProject("destiny-news")
   return (
-
     <>
       <GeneralInfo
-        title="Destiny News"
+        title="Bungie Destiny News"
         subtitle="Conceito de portal editorial para notícias de Destiny."
         image="/projects/destiny-news/poster.webp"
         services="Design e desenvolvimento"
