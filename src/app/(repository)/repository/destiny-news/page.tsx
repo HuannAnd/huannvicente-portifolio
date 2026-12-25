@@ -25,6 +25,7 @@ export const metadata = getProjectMetadata("destiny-news", {
     description:
       "Conceito de portal editorial dedicado ao universo de Destiny, reunindo notícias, atualizações e conteúdos sobre o jogo em uma experiência digital imersiva, com identidade visual inspirada no universo da franquia.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt_BR",
     images: [
       {

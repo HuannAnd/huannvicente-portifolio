@@ -25,6 +25,7 @@ export const metadata = getProjectMetadata("synergy", {
     title: "Synergy - Huann Vicente",
     description: "Design feito para a nossa organização de freelancer. A página reúne micro-interações leve. Criado por Huann Vicente e Douglas Rodrigues.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {
@@ -34,6 +35,7 @@ export const metadata = getProjectMetadata("synergy", {
     ]
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })

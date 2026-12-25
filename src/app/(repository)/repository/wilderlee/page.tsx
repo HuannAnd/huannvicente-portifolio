@@ -34,6 +34,7 @@ export const metadata = getProjectMetadata("wilderlee", {
     ]
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })

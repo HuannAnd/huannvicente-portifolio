@@ -27,9 +27,9 @@ function Project({
 }: ProjectProps) {
   const setCursor = useSetCursor()
   const { width } = useWindowViewport()
-
+  
   const isMobile = width <= 768
-
+  
 
   const redirectWithPageTransitionTo = useRedirectWithPageTransition()
 

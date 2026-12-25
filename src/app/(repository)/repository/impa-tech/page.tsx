@@ -22,6 +22,7 @@ export const metadata = getProjectMetadata("impa-tech", {
     title: "IMPA Tech Portal - Huann Vicente",
     description: "Reeleitura do site institucional do IMPA Tech criado utilizando os elementos do design da própria marca. Releitura feita por Huann Vicente.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {
@@ -32,6 +33,7 @@ export const metadata = getProjectMetadata("impa-tech", {
 
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })

@@ -27,6 +27,7 @@ export const metadata = getProjectMetadata(
       }],
       title: "Warren Dashboard (Entrevista) - Huann Vicente",
       locale: "pt-BR",
+      siteName: "Huann Vicente",
       type: "website",
       description: "Site criado para uma entrevista da empresa Warren. A reeleitura do design foi feita por Huann Vicente.",
     },

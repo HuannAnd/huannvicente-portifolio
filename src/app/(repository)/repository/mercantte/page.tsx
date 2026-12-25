@@ -19,6 +19,7 @@ export const metadata = getProjectMetadata("mercantte", {
     title: "Mercantte - Huann Vicente",
     description: "Projeto que consome diversas plantas ao redor do mundo. criado por Huann Vicente.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {
@@ -28,6 +29,7 @@ export const metadata = getProjectMetadata("mercantte", {
     ],
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })

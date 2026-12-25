@@ -21,6 +21,7 @@ export const metadata = getProjectMetadata("invilla", {
     title: "Invillia - Huann Vicente",
     description: "Releitura visual do site da Invillia de carreiras com uma identidade marcante. Criada por Huann Vicente.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {

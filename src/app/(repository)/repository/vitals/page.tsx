@@ -26,6 +26,7 @@ export const metadata = getProjectMetadata("vitals", {
     title: "Vitals App - Huann Vicente",
     description: "Aplicação web criada para avaliar a performance e montar os treinos. Criado por Huann Vicente e Vinicius de Oliveira.",
     type: "website",
+    siteName: "Huann Vicente",
     locale: "pt-BR",
     images: [
       {
@@ -35,6 +36,7 @@ export const metadata = getProjectMetadata("vitals", {
     ]
   },
   twitter: {
+    card: "summary_large_image",
     images: [project.poster]
   }
 })
